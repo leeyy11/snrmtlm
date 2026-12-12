@@ -1,0 +1,118 @@
+PRODUCTION ARRAY (PSD/ESD + MCSE; pipeline ridge eps 1e-04) | layer G2 | 8 cells x 500 reps | n=6000 S=400 | truths: array_truths_precise_G2.rds | 2026-10-09 02:41:11
+targets: psi_star = (0, 0, 0); tau_star(M) = 0.00000; tau_gform printed in truths log
+
+---- CELL V1 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    0.0027    0.0435    0.0019    0.946 [0.010]        0.954     1.011 [0.032]
+      psi_2   -0.0016    0.0930    0.0042    0.930 [0.011]        0.944     0.977 [0.031]
+      psi_3   -0.0010    0.0387    0.0017    0.936 [0.011]        0.946     0.978 [0.031]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias   0.00495  ESE  0.09240  MCSE  0.00413  (target 0.00000)
+      v=+0: bias   0.00299  ESE  0.06718  MCSE  0.00300  (target 0.00000)
+      v=+1: bias   0.00112  ESE  0.09903  MCSE  0.00443  (target 0.00000)
+  (3) tau-hat(M): bias   0.00276  ESE  0.05879  MCSE  0.00263  cover(perc) 0.922 [0.012]  PSD/ESD 0.964 [0.031]
+  diagnostics: median sv_ratio 1.73e-02 | mean pre-projection violation rate 0.0061
+
+---- CELL V2 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    0.0034    0.0438    0.0020    0.946 [0.010]        0.958     1.013 [0.032]
+      psi_2   -0.0008    0.0934    0.0042    0.924 [0.012]        0.946     0.978 [0.031]
+      psi_3    0.0016    0.0393    0.0018    0.950 [0.010]        0.956     0.987 [0.031]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias   0.00241  ESE  0.09280  MCSE  0.00415  (target 0.00000)
+      v=+0: bias   0.00522  ESE  0.06726  MCSE  0.00301  (target 0.00000)
+      v=+1: bias   0.00784  ESE  0.10023  MCSE  0.00448  (target 0.00000)
+  (3) tau-hat(M): bias   0.00448  ESE  0.05884  MCSE  0.00263  cover(perc) 0.924 [0.012]  PSD/ESD 0.960 [0.030]
+  diagnostics: median sv_ratio 1.73e-02 | mean pre-projection violation rate 0.0062
+
+---- CELL V3 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    0.0026    0.0436    0.0019    0.946 [0.010]        0.958     1.012 [0.032]
+      psi_2   -0.0014    0.0932    0.0042    0.928 [0.012]        0.948     0.977 [0.031]
+      psi_3   -0.0008    0.0395    0.0018    0.948 [0.010]        0.954     0.984 [0.031]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias   0.00467  ESE  0.09272  MCSE  0.00415  (target 0.00000)
+      v=+0: bias   0.00313  ESE  0.06736  MCSE  0.00301  (target 0.00000)
+      v=+1: bias   0.00165  ESE  0.10088  MCSE  0.00451  (target 0.00000)
+  (3) tau-hat(M): bias   0.00218  ESE  0.05933  MCSE  0.00265  cover(perc) 0.922 [0.012]  PSD/ESD 0.960 [0.030]
+  diagnostics: median sv_ratio 1.73e-02 | mean pre-projection violation rate 0.0000
+
+---- CELL V4 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    0.1271    0.0420    0.0019    0.140 [0.016]        0.144     1.015 [0.032]
+      psi_2    0.0600    0.0903    0.0040    0.892 [0.014]        0.898     0.984 [0.031]
+      psi_3    0.0170    0.0375    0.0017    0.912 [0.013]        0.926     0.998 [0.032]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias   0.26887  ESE  0.08790  MCSE  0.00393  (target 0.00000)
+      v=+0: bias   0.29299  ESE  0.06612  MCSE  0.00296  (target 0.00000)
+      v=+1: bias   0.31419  ESE  0.09859  MCSE  0.00441  (target 0.00000)
+  (3) tau-hat(M): bias   0.25689  ESE  0.05742  MCSE  0.00257  cover(perc) 0.006 [0.003]  PSD/ESD 0.952 [0.030]
+  diagnostics: median sv_ratio 1.70e-02 | mean pre-projection violation rate 0.0000
+
+---- CELL V5 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    0.0026    0.0432    0.0019    0.942 [0.010]        0.952     1.012 [0.032]
+      psi_2   -0.0013    0.0920    0.0041    0.932 [0.011]        0.940     0.978 [0.031]
+      psi_3   -0.0011    0.0380    0.0017    0.928 [0.012]        0.942     0.981 [0.031]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias   0.00535  ESE  0.09228  MCSE  0.00413  (target 0.00000)
+      v=+0: bias   0.00321  ESE  0.06665  MCSE  0.00298  (target 0.00000)
+      v=+1: bias   0.00117  ESE  0.09696  MCSE  0.00434  (target 0.00000)
+  (3) tau-hat(M): bias   0.00296  ESE  0.05839  MCSE  0.00261  cover(perc) 0.922 [0.012]  PSD/ESD 0.965 [0.031]
+  diagnostics: median sv_ratio 1.73e-02 | mean pre-projection violation rate 0.0061
+
+---- CELL V6 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    0.0032    0.0457    0.0020    0.946 [0.010]        0.960     1.023 [0.032]
+      psi_2   -0.0027    0.1005    0.0045    0.930 [0.011]        0.944     0.983 [0.031]
+      psi_3   -0.0012    0.0414    0.0019    0.928 [0.012]        0.938     0.968 [0.031]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias   0.00499  ESE  0.09884  MCSE  0.00442  (target 0.00000)
+      v=+0: bias   0.00271  ESE  0.07024  MCSE  0.00314  (target 0.00000)
+      v=+1: bias   0.00053  ESE  0.10402  MCSE  0.00465  (target 0.00000)
+  (3) tau-hat(M): bias   0.00253  ESE  0.06153  MCSE  0.00275  cover(perc) 0.932 [0.011]  PSD/ESD 0.969 [0.031]
+  diagnostics: median sv_ratio 1.73e-02 | mean pre-projection violation rate 0.0061
+
+---- CELL V7 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1   -0.0400    0.0446    0.0020    0.882 [0.014]        0.884     1.025 [0.032]
+      psi_2    0.0101    0.0970    0.0043    0.942 [0.010]        0.942     0.982 [0.031]
+      psi_3   -0.0135    0.0397    0.0018    0.928 [0.012]        0.936     0.973 [0.031]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias  -0.03686  ESE  0.09584  MCSE  0.00429  (target 0.00000)
+      v=+0: bias  -0.05997  ESE  0.06803  MCSE  0.00304  (target 0.00000)
+      v=+1: bias  -0.08148  ESE  0.09967  MCSE  0.00446  (target 0.00000)
+  (3) tau-hat(M): bias  -0.05140  ESE  0.05970  MCSE  0.00267  cover(perc) 0.856 [0.016]  PSD/ESD 0.973 [0.031]
+  diagnostics: median sv_ratio 1.73e-02 | mean pre-projection violation rate 0.0059
+
+---- CELL V8 ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                 bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    0.0036    0.0435    0.0019    0.944 [0.010]        0.958     1.015 [0.032]
+      psi_2   -0.0022    0.0925    0.0041    0.926 [0.012]        0.950     0.980 [0.031]
+      psi_3    0.0015    0.0387    0.0017    0.948 [0.010]        0.958     0.990 [0.031]
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      v=-1: bias   0.00151  ESE  0.09278  MCSE  0.00415  (target 0.00000)
+      v=+0: bias   0.00404  ESE  0.06679  MCSE  0.00299  (target 0.00000)
+      v=+1: bias   0.00641  ESE  0.09829  MCSE  0.00440  (target 0.00000)
+  (3) tau-hat(M): bias   0.00346  ESE  0.05850  MCSE  0.00262  cover(perc) 0.926 [0.012]  PSD/ESD 0.963 [0.031]
+  diagnostics: median sv_ratio 1.73e-02 | mean pre-projection violation rate 0.0061
+
+LAUNCH CRITERIA (prespecified bars; NOT the paper's verdict -- the paper reports bias, coverage
+with MCSE and PSD/ESD; bars: |bias|<=2 MCSE for psi; 
+|bias|<=max(0.05|tau*|, 2 MCSE) for tau; cover in [0.93,0.97]; V4,V7 detect >=5 MCSE)
+  V1: (1) pass [expected pass]   (3) pass [expected pass]
+  V2: (1) FAIL [expected pass]   (3) pass [expected pass]
+  V3: (1) FAIL [expected pass]   (3) pass [expected pass]
+  V4: (1) fail [expected fail]   (3) fail [expected fail]
+  V5: (1) FAIL [expected pass]   (3) pass [expected pass]
+  V6: (1) FAIL [expected pass]   (3) pass [expected pass]
+  V7: (1) fail [expected fail]   (3) fail [expected fail]
+  V8: (1) FAIL [expected pass]   (3) pass [expected pass]

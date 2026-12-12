@@ -1,0 +1,54 @@
+G4 ARRAY | G4N | cells 1,7 x 500 reps | n=6000 S=400 | 2026-10-21-cat-PROPOSED on 2026-10-08 | truths array_truths_cat_G4N.rds | 2026-10-25 17:24:10
+targets: tau_gform(M) by level = (-0.4216, -0.3904); diff = 0.0312
+
+---- CELL K1 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                  bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    -0.0004    0.0523    0.0023    0.936 [0.011]        0.938     0.936 [0.030]
+      psi_2    -0.0002    0.0997    0.0045    0.942 [0.010]        0.952     0.969 [0.031]
+      psi_3    -0.0014    0.0379    0.0017    0.942 [0.010]        0.948     0.987 [0.031]
+      psi_4     0.0004    0.0491    0.0022    0.942 [0.010]        0.950     0.970 [0.031]
+      psi_5     0.0011    0.0920    0.0041    0.954 [0.009]        0.954     1.006 [0.032]
+      psi_6     0.0016    0.0351    0.0016    0.964 [0.008]        0.964     1.028 [0.033]
+      (target SE per coordinate: 0.0010 0.0026 0.0012 0.0007 0.0017 0.0007)
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      level 1 v=-1: bias   0.00168  ESE  0.08972  MCSE  0.00401  (target -0.22503)
+      level 1 v=+0: bias  -0.00090  ESE  0.06752  MCSE  0.00302  (target -0.40666)
+      level 1 v=+1: bias  -0.00346  ESE  0.10416  MCSE  0.00466  (target -0.58630)
+      level 2 v=-1: bias  -0.00101  ESE  0.08885  MCSE  0.00397  (target -0.18291)
+      level 2 v=+0: bias   0.00195  ESE  0.06261  MCSE  0.00280  (target -0.38064)
+      level 2 v=+1: bias   0.00490  ESE  0.09142  MCSE  0.00409  (target -0.57689)
+  (3) tau-hat(M) by level:
+      level 1: mean  -0.34155  bias  -0.00341  ESE  0.05893  MCSE  0.00264  cover(perc) 0.952 [0.010]  PSD/ESD 1.025 [0.033]  CI width  0.2345
+      level 2: mean  -0.31383  bias  -0.00078  ESE  0.05416  MCSE  0.00242  cover(perc) 0.966 [0.008]  PSD/ESD 1.059 [0.034]  CI width  0.2226
+      diff   : mean   0.02771  bias   0.00263  ESE  0.06231  MCSE  0.00279  cover(perc) 0.946
+  diagnostics: median sv_ratio 6.12e-03 | kappa median 163.3 p90 167.8 | min propensity (median over reps) 0.0092 | viol rate 0.0022
+
+---- CELL K7 (blip dose, p=3, J=2) ---- (500/500 clean, 0 fitting failures)
+  (1) psi-hat vs target:
+                  bias       ESE      MCSE cover(perc)[MCSE]  cover(sand)     PSD/ESD [MCSE]
+      psi_1    -0.0003    0.0493    0.0022    0.944 [0.010]        0.948     0.959 [0.030]
+      psi_2     0.0050    0.0928    0.0041    0.954 [0.009]        0.954     1.001 [0.032]
+      psi_3    -0.0008    0.0354    0.0016    0.960 [0.009]        0.962     1.016 [0.032]
+      (target SE per coordinate: 0.0007 0.0019 0.0008)
+  (2) oracle-S standardization at m = M (bias vs map at psi_star):
+      level 1 v=-1: bias   0.00341  ESE  0.04486  MCSE  0.00201  (target -0.11350)
+      level 1 v=+0: bias   0.00262  ESE  0.03097  MCSE  0.00139  (target -0.19581)
+      level 1 v=+1: bias   0.00184  ESE  0.04517  MCSE  0.00202  (target -0.27723)
+      level 2 v=-1: bias   0.00681  ESE  0.08963  MCSE  0.00401  (target -0.22633)
+      level 2 v=+0: bias   0.00524  ESE  0.06197  MCSE  0.00277  (target -0.39124)
+      level 2 v=+1: bias   0.00369  ESE  0.09044  MCSE  0.00404  (target -0.55490)
+  (3) tau-hat(M) by level:
+      level 1: mean  -0.15998  bias  -0.00210  ESE  0.02608  MCSE  0.00117  cover(perc) 0.964 [0.008]  PSD/ESD 1.058 [0.034]  CI width  0.1070
+      level 2: mean  -0.32785  bias  -0.00423  ESE  0.05454  MCSE  0.00244  cover(perc) 0.962 [0.009]  PSD/ESD 1.057 [0.034]  CI width  0.2234
+      diff   : mean  -0.16787  bias  -0.00213  ESE  0.02847  MCSE  0.00127  cover(perc) 0.964
+  K7 representation error at m = M: dose 0.2637/0.0668 | unstructured 0.0834/0.0773 | ratio dose/unstructured 3.16/0.86
+      absolute rep. error at m = M [gform MC err]: dose 0.2637 [0.0012] / 0.0668 [0.0006] | unstructured 0.0834 [0.0012] / 0.0773 [0.0006]
+      relative to |tau_gform(M)|: dose 0.625/0.171 | unstructured 0.198/0.198
+      bar (relative): G4P/G4null pass if ratio <= 2 for every level;
+      G4N designed failure if the level-1 ratio >= 3 with level 2 <= 2.
+  diagnostics: median sv_ratio 1.55e-02 | kappa median 64.4 p90 65.3 | min propensity (median over reps) -0.2291 | viol rate 0.0023
+
+LAUNCH CRITERIA (prespecified; NOT the paper's verdict):
+  K1   (1) pass                     (3) pass                                     [expected pass]
+  K7   (1) pass                     (3) fail (designed: tau_1 rep. ratio >= 3)   [expected fail (tau_1 representation)]

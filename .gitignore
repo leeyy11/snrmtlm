@@ -1,0 +1,16 @@
+# never commit data, logs, replicate-level shards or application output
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+*.out
+*.log
+*.csv
+*.xlsx
+*.sas7bdat
+*.RData
+*.rda
+shards*/
+logs/
+application/*.rds
+application/*.txt

@@ -1,0 +1,7 @@
+PILOT (G2 V1, n=6000, 50 reps, S=100; truth psi* = 0; percentile primary,
+nuisance-fixed sandwich = labeled diagnostic for psi only)
+
+coord       bias       ESE      MCSE    cover(perc)   cover(sand.diag)
+psi_1    -0.0042    0.0408    0.0058           0.92               0.96
+psi_2     0.0097    0.0927    0.0131           0.92               0.92
+psi_3    -0.0003    0.0331    0.0047           0.98               0.98

@@ -1,0 +1,20 @@
+ORACLE DUPLICATES (survivor-conditioned assembly, stage-1 fix) | layer G3 | truths: array_truths_precise_G3.rds | 2026-10-09 03:02:12
+working arm: array_replevel (production pipeline, qfix regression-approximated q), same seeds.
+
+---- CELL V5* (oracle, CORRECTED assembly) ---- (500/500 present, 0 failures)
+  (1) oracle cell vs layer target:
+                  bias       ESE      MCSE  cover(perc)
+      psi_1     0.0019    0.0423    0.0019        0.944
+      psi_2    -0.0008    0.0833    0.0037        0.934
+      psi_3    -0.0006    0.0301    0.0013        0.950
+      tau(M)    0.0026    0.0507    0.0023        0.946
+  (2) paired working minus oracle (same seeds; the approximation component):
+      psi_1: mean diff    0.0000  (paired MCSE  0.0001, n=500)
+      psi_2: mean diff   -0.0006  (paired MCSE  0.0003, n=500)
+      psi_3: mean diff    0.0002  (paired MCSE  0.0001, n=500)
+      tau(M): mean diff   -0.0003  (paired MCSE  0.0002)
+  (3) prespecified decision rule, psi_2:
+      oracle psi_2 bias -0.0008 within 2 x MCSE (0.0075):
+      => corrected RECIPE clean with exact components; the working residual
+         (paired diff -0.0006) is the APPROXIMATION component -> class A, CLOSE.
+

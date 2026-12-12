@@ -1,0 +1,41 @@
+HSM benchmark rerun | n=6000 R=500 | 2026-10-25 17:24:11
+Fact A: continuous-time generator (Hagiwara et al. 2020 Sec. 3), grid-rounded here with
+        right-endpoint coding + survivor convention. Targets: tau_cont = -0.09976 (closed form -0.09982;
+        archived -0.0998), tau_grid = -0.08989 [two-seed diff -0.00025]; coding gap = +0.00987.
+        Discrete estimators are scored against tau_grid; ITT/PP (continuous KM) against tau_cont.
+Fact B: every cell below is produced by this script; estimator named per row.
+ 
+  rep 25 / 500  (17:24)
+  rep 50 / 500  (17:24)
+  rep 75 / 500  (17:25)
+  rep 100 / 500  (17:25)
+  rep 125 / 500  (17:26)
+  rep 150 / 500  (17:26)
+  rep 175 / 500  (17:26)
+  rep 200 / 500  (17:27)
+  rep 225 / 500  (17:27)
+  rep 250 / 500  (17:27)
+  rep 275 / 500  (17:28)
+  rep 300 / 500  (17:28)
+  rep 325 / 500  (17:28)
+  rep 350 / 500  (17:29)
+  rep 375 / 500  (17:29)
+  rep 400 / 500  (17:30)
+  rep 425 / 500  (17:30)
+  rep 450 / 500  (17:30)
+  rep 475 / 500  (17:31)
+  rep 500 / 500  (17:31)
+
+ITT (continuous KM; expected biased toward null, paper +0.041)                 mean -0.0541  bias +0.0457  ESD 0.0329  MCSE 0.0015  (target -0.0998)
+PP (censor at deviation; expected biased, paper +0.060)                        mean -0.0618  bias +0.0380  ESD 0.0362  MCSE 0.0016  (target -0.0998)
+proposed (doubly centered, vanishing basis), censoring model correct           mean -0.0892  bias +0.0007  ESD 0.0403  MCSE 0.0018  (target -0.0899)
+proposed (IPCW form, NO augmentation), censoring model misspecified            mean -0.0763  bias +0.0135  ESD 0.0403  MCSE 0.0018  (target -0.0899)
+HSM Sec.3 IPCW g-estimator (their basis 1+2(m-k-1), their b), censoring correct mean -0.0858  bias +0.0041  ESD 0.0325  MCSE 0.0015  (target -0.0899)
+HSM Sec.3 IPCW g-estimator, censoring model misspecified                       mean -0.0766  bias +0.0133  ESD 0.0329  MCSE 0.0015  (target -0.0899)
+
+paired basis/centering change (shared seeds, correct arm): max |d tau| 0.0446  median 0.0091  max/ESD 1.11
+
+READING GUIDE: the correct-censoring cells should be within ~2 MCSE of tau_grid
+ (both estimators); the miscens cells are EXPECTED to be biased (no augmentation
+ here); ITT/PP reproduce the paper's null-ward bias. The paragraph to reinstate
+ states tau_cont vs tau_grid (Fact A) and names this script (Fact B).
