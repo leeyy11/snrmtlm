@@ -62,4 +62,4 @@ saveRDS(list(layer = layer, tau_gform = tg, S1 = S1,
              n_ref_psi = n_ref_psi, n_ref_tau = n_ref_tau,
              R_psi = R_psi, R_tau = R_tau, pipe = PIPE_VERSION, stamp = Sys.time()),
         sprintf("array_truths_precise_%s.rds", layer))
-cat(sprintf(">>> saved array_truths_precise_%s.rds (record n_ref and SEs in Web Appendix C)\n", layer))
+cat(sprintf(">>> saved array_truths_precise_%s.rds \n", layer))
