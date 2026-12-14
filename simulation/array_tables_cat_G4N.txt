@@ -1,4 +1,4 @@
-G4 ARRAY | G4N | cells 1,7 x 500 reps | n=6000 S=400 | 2026-10-21-cat-PROPOSED on 2026-10-08 | truths array_truths_cat_G4N.rds | 2026-10-25 17:24:10
+G4 ARRAY | G4N | cells 1,7 x 500 reps | n=6000 S=400 | 2026-10-21-cat on 2026-10-08 | truths array_truths_cat_G4N.rds | 2026-10-25 17:24:10
 targets: tau_gform(M) by level = (-0.4216, -0.3904); diff = 0.0312
 
 ---- CELL K1 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
