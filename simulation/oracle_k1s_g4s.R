@@ -129,7 +129,7 @@ if (length(fs)) {
           "=> the offset lives in the fitted-ICE centering interaction: attribution\n",
           "confirmed.\n",
           "Oracle ALSO over the bar on the same coordinates => not the centering:\n",
-          "escalate (propensity-estimation or assembly under the restricted law).\n")
+          "look next at propensity estimation or the assembly under the restricted law.\n")
     }
   } else cat("\n(no shards_g4s cell-1 shards found here -- paired section skipped)\n")
 }
