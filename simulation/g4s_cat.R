@@ -328,7 +328,7 @@ if (stage == "tables") {
   }
   cat("\nPRESPECIFIED: K1-S unbiased, coverage in [0.93,0.97]; K2-S protected by\n",
       "M_mu up to the ICE-approximation term (cf. the K2-G4null adjudication);\n",
-      "naive-e diagnostic visibly nonzero. Report in Web Appendix C.6.\n")
+      "naive-e diagnostic visibly nonzero.\n")
   sink()
   cat("written: g4s_tables.txt\n")
 }
