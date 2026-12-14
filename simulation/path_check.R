@@ -47,4 +47,4 @@ thr_pipe <- ifelse(d$T <= m_h, d$T - 1, m_h)
 stopifnot(identical(as.logical(del_pipe), as.logical(del_hand)), all(thr_pipe == tt_hand))
 cat("\npipeline cross-check: delKm and threshold match hand values on every path\n")
 cat(if (all_ok) "\n** PATH CHECK PASSED: identity, indicator, stopping index verified path by path\n"
-    else "\n** PATH CHECK FAILED -- do not lock\n")
+    else "\n** PATH CHECK FAILED \n")
