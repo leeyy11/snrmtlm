@@ -248,8 +248,7 @@ cat(sprintf("\npaired basis/centering change (shared seeds, correct arm): max |d
             max(dpr), median(dpr), max(dpr)/sd(out$prop_van_correct)))
 cat("\nREADING GUIDE: the correct-censoring cells should be within ~2 MCSE of tau_grid\n",
     "(both estimators); the miscens cells are EXPECTED to be biased (no augmentation\n",
-    "here); ITT/PP reproduce the paper's null-ward bias. The paragraph to reinstate\n",
-    "states tau_cont vs tau_grid (Fact A) and names this script (Fact B).\n")
+        "here); ITT/PP reproduce the paper's null-ward bias.\n")
 sink()
 saveRDS(c(out, list(tau_cont = tau_cont, tau_grid = tau_grid, n = n, R = R_REPS)),
         "hsm_benchmark_results.rds")
