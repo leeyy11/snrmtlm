@@ -41,4 +41,4 @@ for (j in 1:6) cat(sprintf("  psi_%d:  %+0.5f  (%.5f, %.5f)   | %+0.4f\n",
 cat(sprintf("\nmean bias at ridge 1e-4 over these %d reps (vs psi_star): %s\n", R,
     paste(sprintf("%+.4f", colMeans(E4)), collapse = " ")))
 cat("VERDICT: paired shift ~ observed biases => ridge shrinkage under kappa~330,\n",
-    "explained and reported; paired shift ~ 0 => ridge exonerated, escalate.\n")
+    "explained; paired shift ~ 0 => the ridge is not the mechanism.\n")
