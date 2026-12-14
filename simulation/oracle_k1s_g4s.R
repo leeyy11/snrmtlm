@@ -127,7 +127,7 @@ if (length(fs)) {
       cat("\nVERDICT GUIDE: oracle biases within bars on psi_2/psi_5 AND the paired\n",
           "K1-S-minus-oracle means carrying the observed offsets (~ +0.007, +0.006)\n",
           "=> the offset lives in the fitted-ICE centering interaction: attribution\n",
-          "PROVEN; record in C.6 and upgrade the 'attribution' wording.\n",
+          "confirmed.\n",
           "Oracle ALSO over the bar on the same coordinates => not the centering:\n",
           "escalate (propensity-estimation or assembly under the restricted law).\n")
     }
