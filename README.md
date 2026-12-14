@@ -91,21 +91,6 @@ Production cells use n = 6000, 500 replicates and S = 400 posterior bootstrap dr
 Replicate `rep` of the binary and G4 arrays uses data seed 70000 + `rep`, common to all
 cells, and replicate `rep` of G4-S uses 80000 + `rep`. Other seeds are set in the scripts.
 
-### Notes on the saved files
-
-- Labels inside the result files. `PIPE_VERSION` (`2026-10-08`) and `CAT_VERSION`
-  (`2026-10-21-cat-PROPOSED`) are internal labels that the scripts write into every
-  result file. The `.rds` files in this repository were written when these labels read
-  `2026-10-08-v4` and `2026-10-21-cat-v4-PROPOSED`; the code is the same, and only the
-  labels and some file names were shortened afterwards.
-- `array_truths_precise_<layer>.rds` carries the label `2026-10-06-v3`. The targets do
-  not involve the solve or its ridge, which is the only difference between that code and
-  the present one.
-- The `.txt` and `.tex` summaries are the output of the scoring scripts. A few labels in
-  them were reworded after the runs (for example "pre-registered" became "prespecified",
-  version suffixes were dropped, and references to an internal draft were removed); the
-  scripts print the new labels. No number in these files was changed. "Prespecified" means specified
-  in the simulation plan before the production runs (Web Appendix C.4, C.6 and C.8).
 
 ## Application
 
