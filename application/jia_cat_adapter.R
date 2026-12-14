@@ -5,7 +5,7 @@
 ## taper-versus-stop logit on state-taper rows (e_continue = 0), and
 ## e-hat = 0 for prior stoppers. Source after jia_adapter.R and jia_bind().
 ## ============================================================================
-JIA_CAT_ADAPTER_VERSION <- "2026-11-03-jiacat-PROPOSED"   # version tag written into the result file
+JIA_CAT_ADAPTER_VERSION <- "2026-11-03-jiacat"   # version tag written into the result file
 TRT_COLS <- c("A", "Aj", "Alag", "Aj1", "Aj2", "Alag1", "Alag2", "A1", "A2", "evtap", "kk")
 
 .xterm <- function(tm, from, tos) {
