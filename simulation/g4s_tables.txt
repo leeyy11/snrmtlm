@@ -34,4 +34,4 @@ paired K2-S minus K1-S (shared seeds; 500 reps):
 
 PRESPECIFIED: K1-S unbiased, coverage in [0.93,0.97]; K2-S protected by
  M_mu up to the ICE-approximation term (cf. the K2-G4null adjudication);
- naive-e diagnostic visibly nonzero. Report in Web Appendix C.6.
+ naive-e diagnostic visibly nonzero.
