@@ -37,5 +37,4 @@ paired basis/centering change (shared seeds, correct arm): max |d tau| 0.0446  m
 
 READING GUIDE: the correct-censoring cells should be within ~2 MCSE of tau_grid
  (both estimators); the miscens cells are EXPECTED to be biased (no augmentation
- here); ITT/PP reproduce the paper's null-ward bias. The paragraph to reinstate
- states tau_cont vs tau_grid (Fact A) and names this script (Fact B).
+ here); ITT/PP reproduce the paper's null-ward bias.
