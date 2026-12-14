@@ -106,7 +106,7 @@ if (restarts > 0)
   stop(restarts, " stop -> active transition(s) observed: stop is NOT absorbing in this data; ",
        "the feasible-set formulation (Assumption 7) does not apply to this data as coded")
 
-## ---- feasible-set ruling: taper -> continue is a STRUCTURAL ZERO ----------------
+## ---- feasible-set rule: taper -> continue is a STRUCTURAL ZERO ----------------
 n_recode <- 0L; sub_recode <- integer(0)
 if (!isTRUE(cfg3$taper_to_continue)) {
   for (i in seq_len(d$n)) {
@@ -170,7 +170,7 @@ cat(sprintf("\nstop -> active restarts: %d (stop is absorbing, as required)\n", 
 if (!isTRUE(cfg3$taper_to_continue)) {
   if (trans["taper", "continue"] > 0)
     stop("internal error: the structural-zero recode left taper -> continue transitions")
-  cat(sprintf("feasible-set ruling: taper -> continue is a STRUCTURAL ZERO. %d recorded continue\ndecision(s) after a taper, in %d subject(s), recoded as continued taper (active vs\nstopped unchanged, so the binary primary analysis is untouched).\n",
+  cat(sprintf("feasible-set rule: taper -> continue is a STRUCTURAL ZERO. %d recorded continue\ndecision(s) after a taper, in %d subject(s), recoded as continued taper (active vs\nstopped unchanged, so the binary primary analysis is untouched).\n",
               n_recode, length(sub_recode)))
 } else if (trans["taper", "continue"] == 0)
   cat("NOTE: taper -> continue never observed. With taper_to_continue = TRUE the fit keeps the\n",
