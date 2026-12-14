@@ -60,7 +60,7 @@ for (cid in sort(unique(orc$cell))) {
   if (abs(bias[2]) <= 2 * mc[2]) {
     cat(sprintf("      oracle psi_2 bias %.4f within 2 x MCSE (%.4f):\n", bias[2], 2 * mc[2]))
     cat(sprintf("      => corrected RECIPE clean with exact components; the working residual\n"))
-    cat(sprintf("         (paired diff %.4f) is the APPROXIMATION component -> class A, CLOSE.\n", pd[2]))
+    cat(sprintf("         (paired diff %.4f) is the APPROXIMATION component. \n", pd[2]))
   } else {
     cat(sprintf("      oracle psi_2 bias %.4f EXCEEDS 2 x MCSE (%.4f):\n", bias[2], 2 * mc[2]))
     cat("      => recipe problem REMAINS in the corrected assembly.\n")
