@@ -16,5 +16,5 @@ working arm: array_replevel (production pipeline, qfix regression-approximated q
   (3) prespecified decision rule, psi_2:
       oracle psi_2 bias -0.0008 within 2 x MCSE (0.0075):
       => corrected RECIPE clean with exact components; the working residual
-         (paired diff -0.0006) is the APPROXIMATION component -> class A, CLOSE.
+         (paired diff -0.0006) is the APPROXIMATION component.
 
