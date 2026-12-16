@@ -98,11 +98,11 @@ The CARRA Registry data analyzed in Section 4 are not distributed with this code
 Researchers with authorized access to the registry data can rerun the analysis with the
 scripts in `application/`.
 
-| Analysis | Scripts | Paper |
-|---|---|---|
-| Binary treatment (continue or taper versus stop) | `jia_config.R`, `jia_build_analytic.R`, `jia_prepare.R`, `jia_adapter.R`, `jia_analysis.R`, `jia_run.R`, `jia_sensitivity.R` | Table 3, Figure 3, Section 4 |
-| Three-level treatment (stop, taper, continue) | `jia_cat_config.R`, `jia_cat_prepare.R`, `jia_cat_adapter.R`, `jia_cat_analysis.R` | Web Table 3, Figure 3, Web Appendix C.9 |
-| Tests on synthetic data | `jia_faketest.R`, `jia_cat_faketest.R` | |
+| Analysis | Scripts |
+|---|---|
+| Binary treatment (continue or taper versus stop) | `jia_config.R`, `jia_build_analytic.R`, `jia_prepare.R`, `jia_adapter.R`, `jia_analysis.R`, `jia_run.R`, `jia_sensitivity.R` |
+| Three-level treatment (stop, taper, continue) | `jia_cat_config.R`, `jia_cat_prepare.R`, `jia_cat_adapter.R`, `jia_cat_analysis.R` | 
+| Tests on synthetic data | `jia_faketest.R`, `jia_cat_faketest.R` | 
 
 Run order, from `application/`:
 
