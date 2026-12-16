@@ -29,7 +29,7 @@ The repository has three folders.
 | File | Content |
 |---|---|
 | `obs_pipeline.R` | The estimator for a binary treatment: treatment model, censoring model, two-stage centering recursion, survivor-conditioned augmentation, assembly and solve of the estimating equation, standardization to the marginal contrast, and the posterior bootstrap replicate. It also holds the data generator of layers G2 and G3 and the eight simulation cells V1-V8. |
-| `cat_pipeline.R` | The extension to categorical treatments (Section 2.10). It is loaded after `obs_pipeline.R` and does not change it. It also holds the data generator of the G4 configurations and the cells K1-K8, K8c and K8d. |
+| `cat_pipeline.R` | The extension to categorical treatments. It is loaded after `obs_pipeline.R` and does not change it. It also holds the data generator of the G4 configurations and the cells K1-K8, K8c and K8d. |
 
 Both files are in `simulation/`, and identical copies are in `application/`, because every
 script loads the files it needs from its own folder.
@@ -50,7 +50,6 @@ per-replicate estimates (`array_replevel_*.rds`) are included.
 | IPCW comparator | `make_hsm_table.R` | `hsm_table_<layer>.txt` |
 | Web Tables 4 and 5 | `make_webtables_binary.R` | `webtables_binary.tex` |
 
-Figures 1 and 2 of the main text show the numbers of Web Tables 4 and 5.
 
 Checks and diagnostics for the binary layers:
 
@@ -74,9 +73,8 @@ Checks and diagnostics for the binary layers:
 | Oracle duplicate of K2 in G4null | `oracle_k2_null_cat.R` | `oracle_k2_null_000.rds` |
 | Web Tables 6 and 7 | `make_webtables_cat.R` | `webtables_cat.tex` |
 
-Table 2 of the main text and Web Figure 1 show numbers of Web Table 6.
 
-### Restricted-transition variant G4-S (Web Appendix C.6)
+### Restricted-transition variant G4-S
 
 | Step | Script | Output |
 |---|---|---|
@@ -94,7 +92,7 @@ cells, and replicate `rep` of G4-S uses 80000 + `rep`. Other seeds are set in th
 
 ## Application
 
-The CARRA Registry data analyzed in Section 4 are not distributed with this code.
+The CARRA Registry data analyzed in the paper is not distributed with this code.
 Researchers with authorized access to the registry data can rerun the analysis with the
 scripts in `application/`.
 
