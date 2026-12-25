@@ -31,7 +31,7 @@ cat("working arm: array_replevel (production pipeline, qfix regression-approxima
 for (cid in sort(unique(orc$cell))) {
   d <- orc[orc$cell == cid, ]; ok <- d[d$fail == 0L, ]
   have <- sort(unique(d$rep)); miss <- setdiff(1:500, have)
-  cat(sprintf("---- CELL V%d* (oracle, CORRECTED assembly) ---- (%d/500 present, %d failures%s)\n",
+  cat(sprintf("---- CELL V%d* (oracle) ---- (%d/500 present, %d failures%s)\n",
       cid, length(have), sum(d$fail),
       if (length(miss)) sprintf("; MISSING reps e.g. %s -- INCOMPLETE", paste(head(miss, 6), collapse = ",")) else ""))
   cat("  (1) oracle cell vs layer target:\n")
@@ -59,12 +59,11 @@ for (cid in sort(unique(orc$cell))) {
   cat("  (3) prespecified decision rule, psi_2:\n")
   if (abs(bias[2]) <= 2 * mc[2]) {
     cat(sprintf("      oracle psi_2 bias %.4f within 2 x MCSE (%.4f):\n", bias[2], 2 * mc[2]))
-    cat(sprintf("      => corrected RECIPE clean with exact components; the working residual\n"))
+    cat(sprintf("      => the assembly is unbiased with exact components; the working residual\n"))
     cat(sprintf("         (paired diff %.4f) is the APPROXIMATION component. \n", pd[2]))
   } else {
     cat(sprintf("      oracle psi_2 bias %.4f EXCEEDS 2 x MCSE (%.4f):\n", bias[2], 2 * mc[2]))
-    cat("      => recipe problem REMAINS in the corrected assembly.\n")
-    cat("         the assembly must be re-examined.\n")
+    cat("      => the oracle cell is biased; the assembly must be re-examined.\n")
   }
   cat("\n")
 }
