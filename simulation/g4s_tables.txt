@@ -1,4 +1,4 @@
-G4-S | restricted transition law (stop absorbing; entry = continue) | 2026-11-02 04:36:37
+G4-S | restricted transition law (stop absorbing; entry = continue) | 2026-12-23 19:52:46
 targets: psi_star -0.167 0.1095 -0.0484 -0.3364 0.2445 -0.0941
          tau_gform(M) = (-0.2055, -0.3711)
 ---- CELL K1-S (1000 reps) ----
@@ -8,8 +8,8 @@ targets: psi_star -0.167 0.1095 -0.0484 -0.3364 0.2445 -0.0941
   psi_4: bias -0.0018 (bar 0.0038) ESE 0.0512 cover 0.948
   psi_5: bias +0.0064 (bar 0.0061) ESE 0.0944 cover 0.943
   psi_6: bias +0.0001 (bar 0.0023) ESE 0.0315 cover 0.955
-  tau_1(M): bias -0.0001 ESE 0.0561 cover 0.946
-  tau_2(M): bias +0.0002 ESE 0.0513 cover 0.950
+  tau_1(M): bias +0.0003 ESE 0.0651 cover 0.946
+  tau_2(M): bias +0.0016 ESE 0.0605 cover 0.946
   median kappa 329.5
   naive-e diagnostic: mean active prob assigned to ABSORBED rows by the
   unrestricted multinomial = 0.0000 (truth and feasible-set fit: 0)
@@ -20,8 +20,8 @@ targets: psi_star -0.167 0.1095 -0.0484 -0.3364 0.2445 -0.0941
   psi_4: bias -0.0100 (bar 0.0049) ESE 0.0509 cover 0.944
   psi_5: bias +0.0164 (bar 0.0084) ESE 0.0934 cover 0.930
   psi_6: bias +0.0007 (bar 0.0031) ESE 0.0318 cover 0.952
-  tau_1(M): bias -0.0042 ESE 0.0559 cover 0.942
-  tau_2(M): bias -0.0027 ESE 0.0509 cover 0.944
+  tau_1(M): bias -0.0046 ESE 0.0648 cover 0.940
+  tau_2(M): bias -0.0023 ESE 0.0601 cover 0.942
   median kappa 327.0
 
 paired K2-S minus K1-S (shared seeds; 500 reps):
@@ -34,4 +34,4 @@ paired K2-S minus K1-S (shared seeds; 500 reps):
 
 PRESPECIFIED: K1-S unbiased, coverage in [0.93,0.97]; K2-S protected by
  M_mu up to the ICE-approximation term (cf. the K2-G4null adjudication);
- naive-e diagnostic visibly nonzero.
+ naive-e diagnostic visibly nonzero. Reported in Web Appendix C.4.

@@ -19,9 +19,13 @@ source("obs_pipeline.R"); source("cat_pipeline.R")
 tf <- if (length(args) >= 2 && nzchar(args[2])) args[2] else sprintf("array_truths_cat_%s.rds", config)
 if (!file.exists(tf)) stop("missing ", tf, " -- run array_truths_cat.R first")
 TR <- readRDS(tf); J <- TR$J; NREP <- 500L
+if (!identical(TR$pipe, PIPE_VERSION))
+  stop("the targets in ", tf, " were not computed with pipeline ", PIPE_VERSION, " -- rerun array_truths_cat.R")
 sd_ <- sprintf("shards_arraycat_%s", config)
 fs <- list.files(sd_, pattern = "^cell\\d+_task\\d+\\.rds$", full.names = TRUE); if (!length(fs)) stop("no shards in ", sd_)
 sh <- lapply(fs, readRDS)
+if (!all(vapply(sh, function(s) identical(s$meta$pipe, PIPE_VERSION), logical(1))))
+  stop("shards from another pipeline version in ", sd_, " -- move them out of this folder and rerun the missing tasks")
 mcse <- function(x) sd(x, na.rm = TRUE) / sqrt(sum(!is.na(x)))
 mcse_cov <- function(c, R) sqrt(c * (1 - c) / R)
 psd_esd <- function(pb, est) { R <- length(est); PSD <- mean(pb); ESD <- sd(est); r <- PSD / ESD
@@ -90,7 +94,7 @@ for (cid in cells) {
     cp <- mean(rows[[paste0("lo", jj)]] <= tt & tt <= rows[[paste0("hi", jj)]])
     cat(sprintf("      diff   : mean %9.5f  bias %9.5f  ESE %8.5f  MCSE %8.5f  cover(perc) %5.3f\n", mean(est), mean(est) - tt, sd(est), mcse(est), cp)) }
   if (label == "K8c" && !is.null(TR$merged)) {
-    cat(sprintf("  K8c merged contrast (STOCHASTIC regime, Web App. C.6): tau_gform(M) = %.4f [gform MC err %.4f] | rep. error |tau_star - tau_gform|(M) = %.4f\n",
+    cat(sprintf("  K8c merged contrast (STOCHASTIC regime, Web Appendix C.4): tau_gform(M) = %.4f [gform MC err %.4f] | rep. error |tau_star - tau_gform|(M) = %.4f\n",
         TR$merged$tau_gform[1, M], abs(TR$merged$seed_diff[1, M]) / 2, TR$merged$rep_err[1, M])) }
   k7_ratio <- NULL
   if (label == "K7" && Jc == J) {

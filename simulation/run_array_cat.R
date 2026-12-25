@@ -13,7 +13,7 @@ RPT   <- as.integer(Sys.getenv("REPS_PER_TASK", "25"))
 NREP  <- 500L; SPROD <- 400L; NPROD <- 6000L
 reps  <- seq.int((task - 1L) * RPT + 1L, min(task * RPT, NREP)); stopifnot(length(reps) >= 1)
 source("obs_pipeline.R"); source("cat_pipeline.R")
-stopifnot(PIPE_VERSION == "2026-10-08", isTRUE(PAR_CAT$calibrated), cellid %in% CELL_OK[[config]])
+stopifnot(PIPE_VERSION == "2026-12-21", isTRUE(PAR_CAT$calibrated), cellid %in% CELL_OK[[config]])
 cell <- CELLS_CAT[[cellid]]
 cat(sprintf(">>> ARRAY-CAT (%s on %s) %s cell %s task %d | reps %d..%d | n=%d S=%d | %s\n",
             CAT_VERSION, PIPE_VERSION, config, cell$label, task, min(reps), max(reps), NPROD, SPROD, format(Sys.time())))

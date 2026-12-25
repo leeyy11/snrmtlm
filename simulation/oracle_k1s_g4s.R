@@ -1,8 +1,5 @@
 ## ===========================================================================
-## oracle_k1s_g4s.R -- the oracle-mu duplicate of cell K1-S in G4-S: the
-## decisive adjudication of K1-S's two marginal curvature coordinates
-## (psi_2 +0.0071, psi_5 +0.0064 at 1.05-1.08x their bars.
-##
+## oracle_k1s_g4s.R -- the oracle-mu duplicate of cell K1-S in G4-S: a diagnostic for the offsets of psi_2 and psi_5 in that cell.
 ## ORACLE UNDER G4-S (vs the G4-null duplicate): treatment now enters both
 ## the covariate process (phi = (0.2, 0.4)) and the hazard (betaA), and the
 ## transition law is restricted (entry = continue, stop absorbing).
@@ -124,12 +121,6 @@ if (length(fs)) {
       for (j in 1:p) { dlt <- rows[[paste0("psi", j)]][mm[okm]] - res[okm, j]
         cat(sprintf("  psi_%d: mean %+0.4f  SD %.4f  MCSE %.4f\n",
             j, mean(dlt), sd(dlt), sd(dlt)/sqrt(sum(okm)))) }
-      cat("\nVERDICT GUIDE: oracle biases within bars on psi_2/psi_5 AND the paired\n",
-          "K1-S-minus-oracle means carrying the observed offsets (~ +0.007, +0.006)\n",
-          "=> the offset lives in the fitted-ICE centering interaction: attribution\n",
-          "confirmed.\n",
-          "Oracle ALSO over the bar on the same coordinates => not the centering:\n",
-          "look next at propensity estimation or the assembly under the restricted law.\n")
     }
   } else cat("\n(no shards_g4s cell-1 shards found here -- paired section skipped)\n")
 }

@@ -1,11 +1,11 @@
 ## ============================================================================
-## truths_cat.R -- scoring targets for the categorical layer G4 (Web App. C.6)
+## truths_cat.R -- scoring targets for the categorical layer G4 
 ##   source("obs_pipeline.R"); source("cat_pipeline.R"); source("truths_cat.R")
 ##   Objects:
 ##     sim_regime_cat   forward simulation under a constant level, censoring off
 ##     truth_gform_cat  tau_j(m) = E[c_m^{bar j}] - E[c_m^{bar 0}], two-seed check
 ##     sim_regime_merged_cat  forward simulation under the STOCHASTIC merged
-##                      regime (Web App. C.6): at every decision
+##                      regime (Web Appendix C.4): at every decision
 ##                      an ACTIVE level is drawn from its conditional law
 ##                      P(A_k = j | H_k, A_k > 0) evaluated along the
 ##                      counterfactual path -- NOT a mixture of constant-level

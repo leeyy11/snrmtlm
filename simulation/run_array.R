@@ -10,7 +10,7 @@ RPT   <- as.integer(Sys.getenv("REPS_PER_TASK", "25"))
 NREP  <- 500L; SPROD <- 400L; NPROD <- 6000L
 reps  <- seq.int((task - 1L) * RPT + 1L, min(task * RPT, NREP)); stopifnot(length(reps) >= 1)
 source("obs_pipeline.R"); source("truths.R")
-stopifnot(PIPE_VERSION == "2026-10-08")
+stopifnot(PIPE_VERSION == "2026-12-21")
 cat(sprintf(">>> ARRAY (%s) %s cell %d task %d | reps %d..%d | n=%d S=%d | %s\n",
             PIPE_VERSION, layer, cellid, task, min(reps), max(reps), NPROD, SPROD, format(Sys.time())))
 run_rep_array <- function(cell, rep, layer, n = NPROD, S = SPROD, seed0 = 70000) {
@@ -53,7 +53,7 @@ names(rows) <- c("layer", "cell", "rep", "fail",
                  paste0("lo", 1:(RB + M)), paste0("hi", 1:(RB + M)))
 sd_ <- sprintf("shards_array_%s", layer); if (!dir.exists(sd_)) dir.create(sd_)
 shard <- sprintf("%s/cell%d_task%02d.rds", sd_, cellid, task)
-saveRDS(list(meta = list(pipe = "ridge-eps", layer = layer, cell = cellid, task = task,
+saveRDS(list(meta = list(pipe = "ridge-eps", version = PIPE_VERSION, layer = layer, cell = cellid, task = task,
                          reps = reps, n = NPROD, S = SPROD, stamp = Sys.time()),
              rows = rows, raw = raw, fails = fails), shard)
 cat(sprintf(">>> saved %s: %d reps, %d failures\n", shard, nrow(rows), length(fails)))

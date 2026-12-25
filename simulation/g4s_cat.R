@@ -251,28 +251,31 @@ if (stage %in% c("truths", "all")) {
   cat(">>> representation error:\n"); print(round(rep_err, 5))
   saveRDS(list(config = "G4S", J = PAR_G4S$J, tau_gform = tg$tau, tau_gform_sd = tg$seed_diff,
                psi_star = as.numeric(pp), psi_se = as.numeric(attr(pp, "seed_se")),
-               tau_star = tau_star, rep_err = rep_err, par = PAR_G4S, stamp = Sys.time()),
+               tau_star = tau_star, rep_err = rep_err, par = PAR_G4S, pipe = PIPE_VERSION, stamp = Sys.time()),
           "array_truths_g4s.rds")
   cat(">>> saved array_truths_g4s.rds\n")
 }
 
 if (stage == "run") {
   stopifnot(isTRUE(PAR_G4S$calibrated_g4s), file.exists("array_truths_g4s.rds"))
+  if (!identical(readRDS("array_truths_g4s.rds")$pipe, PIPE_VERSION))
+    stop("array_truths_g4s.rds was not computed with pipeline ", PIPE_VERSION, " -- rerun: Rscript g4s_cat.R truths")
   cellid <- as.integer(arg[2]); task <- as.integer(arg[3]); stopifnot(cellid %in% 1:2, task %in% 1:40)
   dir.create("shards_g4s", showWarnings = FALSE)
   n <- 6000L; S <- 400L; reps <- (task - 1) * 25 + 1:25
   shardfile <- sprintf("shards_g4s/cell%d_task%03d.rds", cellid, task)
   rows <- NULL; raw <- list()
   if (file.exists(shardfile)) {
-    prev <- readRDS(shardfile); rows <- prev$rows; raw <- prev$raw
+    prev <- readRDS(shardfile)
+    if (!identical(prev$meta$version, PIPE_VERSION))
+      stop(shardfile, " was written by another pipeline version -- move the old shards_g4s folder away before rerunning")
+    rows <- prev$rows; raw <- prev$raw
     cat(sprintf(">>> resuming %s: %d of %d reps already done\n", shardfile, nrow(rows), length(reps)))
     reps <- setdiff(reps, rows$rep)
   }
   for (rep in reps) {
     d <- gen_obs_g4s(n, seed = 80000 + rep); W1 <- rep(1, n)
     pt <- analyze_g4s(d, W1, cellid)
-    ## naive-e diagnostic (K1-S only): active prob the UNRESTRICTED multinomial
-    ## assigns to absorbed rows (truth and feasible-set fit: exactly 0)
     naive <- NA_real_
     if (cellid == 1) { blip <- set_J(BLIP$unstructured, d$J)
       en <- fit_e_cat(d, W1, "multinomial", blip)
@@ -288,7 +291,7 @@ if (stage == "run") {
                   t(setNames(lo, paste0("lo", 1:9))), t(setNames(hi, paste0("hi", 1:9))),
                   kappa = max(pt$sv) / min(pt$sv), naive_e_abs = naive))
     raw[[as.character(rep)]] <- list(pb_sd = apply(draws, 1, sd))
-    saveRDS(list(meta = list(cell = cellid, label = paste0("K", cellid, "-S")), rows = rows, raw = raw, fails = list()),
+    saveRDS(list(meta = list(cell = cellid, label = paste0("K", cellid, "-S"), version = PIPE_VERSION), rows = rows, raw = raw, fails = list()),
             shardfile)                                   
     cat(sprintf("  rep %d done (%d/%d in shard) %s\n", rep, nrow(rows), 25, format(Sys.time(), "%H:%M")))
   }
@@ -298,6 +301,9 @@ if (stage == "run") {
 if (stage == "tables") {
   TR <- readRDS("array_truths_g4s.rds")
   fs <- list.files("shards_g4s", full.names = TRUE); sh <- lapply(fs, readRDS)
+  if (!identical(TR$pipe, PIPE_VERSION) ||
+      !all(vapply(sh, function(s) identical(s$meta$version, PIPE_VERSION), logical(1))))
+    stop("targets or shards from another pipeline version -- rerun the truths stage and move old shards away")
   sink("g4s_tables.txt", split = TRUE)
   cat(sprintf("G4-S | restricted transition law (stop absorbing; entry = continue) | %s\n", format(Sys.time())))
   cat(sprintf("targets: psi_star %s\n         tau_gform(M) = (%.4f, %.4f)\n",
@@ -328,7 +334,7 @@ if (stage == "tables") {
   }
   cat("\nPRESPECIFIED: K1-S unbiased, coverage in [0.93,0.97]; K2-S protected by\n",
       "M_mu up to the ICE-approximation term (cf. the K2-G4null adjudication);\n",
-      "naive-e diagnostic visibly nonzero.\n")
+      "naive-e diagnostic visibly nonzero. Reported in Web Appendix C.4.\n")
   sink()
   cat("written: g4s_tables.txt\n")
 }

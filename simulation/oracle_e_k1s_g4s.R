@@ -77,11 +77,6 @@ if (length(fs)) {
       for (j in 1:p) { dlt <- rows[[paste0("psi", j)]][mm[okm]] - res[okm, j]
         cat(sprintf("  psi_%d: mean %+0.4f  SD %.4f  MCSE %.4f\n",
             j, mean(dlt), sd(dlt), sd(dlt)/sqrt(sum(okm)))) }
-      cat("\nVERDICT GUIDE: oracle-e within bars on psi_1/psi_2/psi_5 AND the paired\n",
-          "K1-S-minus-oracle-e means carrying the observed offsets (~ -0.006, +0.010, +0.008)\n",
-          "=> the residual is the propensity-ESTIMATION term.\n",
-          "Oracle-e ALSO over the bars there => the solve/assembly nonlinearity under\n",
-          "kappa ~ 329; the n-scaling replicate is the next prespecified step.\n")
     }
   } else cat("\n(no shards_g4s cell-1 shards found here -- paired section skipped)\n")
 }

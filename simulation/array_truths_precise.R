@@ -20,7 +20,7 @@ layer <- args[1]; stopifnot(layer %in% c("G2", "G3"))
 R_psi <- if (length(args) >= 2) as.integer(args[2]) else 25L
 R_tau <- if (length(args) >= 3) as.integer(args[3]) else 10L
 source("obs_pipeline.R"); source("truths.R")
-stopifnot(PIPE_VERSION == "2026-10-08")
+stopifnot(PIPE_VERSION == "2026-12-21")
 cat(sprintf(">>> PRECISE truths | %s | R_psi=%d x N=4e5, R_tau=%d x N=2e5 | PIPE %s | %s\n",
             layer, R_psi, R_tau, PIPE_VERSION, format(Sys.time())))
 tg <- truth_gform(layer); cat(">>> tau_gform:\n"); print(tg)
@@ -62,4 +62,4 @@ saveRDS(list(layer = layer, tau_gform = tg, S1 = S1,
              n_ref_psi = n_ref_psi, n_ref_tau = n_ref_tau,
              R_psi = R_psi, R_tau = R_tau, pipe = PIPE_VERSION, stamp = Sys.time()),
         sprintf("array_truths_precise_%s.rds", layer))
-cat(sprintf(">>> saved array_truths_precise_%s.rds \n", layer))
+cat(sprintf(">>> saved array_truths_precise_%s.rds (record n_ref and SEs in Web Appendix C)\n", layer))

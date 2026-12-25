@@ -39,14 +39,14 @@ G2    V5   psi3   -0.0011  0.0017  0.928      0.012    0.0067    0.0017
 G2    V6   psi3   -0.0012  0.0019  0.928      0.012   -0.0007    0.0018
 G2    V7   psi3   -0.0135  0.0018  0.928      0.012    0.0067    0.0017
 G2    V8   psi3    0.0015  0.0017  0.948      0.010    0.0234    0.0016
-G2    V1   tau     0.0028  0.0026  0.922      0.012        NA        NA
-G2    V2   tau     0.0045  0.0026  0.924      0.012        NA        NA
-G2    V3   tau     0.0022  0.0027  0.922      0.012        NA        NA
-G2    V4   tau     0.2569  0.0026  0.006      0.003        NA        NA
-G2    V5   tau     0.0030  0.0026  0.922      0.012        NA        NA
-G2    V6   tau     0.0025  0.0028  0.932      0.011        NA        NA
-G2    V7   tau    -0.0514  0.0027  0.856      0.016        NA        NA
-G2    V8   tau     0.0035  0.0026  0.926      0.012        NA        NA
+G2    V1   tau     0.0027  0.0030  0.920      0.012        NA        NA
+G2    V2   tau     0.0047  0.0030  0.924      0.012        NA        NA
+G2    V3   tau     0.0024  0.0030  0.924      0.012        NA        NA
+G2    V4   tau     0.2870  0.0029  0.006      0.003        NA        NA
+G2    V5   tau     0.0029  0.0030  0.924      0.012        NA        NA
+G2    V6   tau     0.0024  0.0031  0.934      0.011        NA        NA
+G2    V7   tau    -0.0597  0.0030  0.850      0.016        NA        NA
+G2    V8   tau     0.0036  0.0030  0.926      0.012        NA        NA
 G3    V1   psi1    0.0019  0.0019  0.932      0.011    0.0018    0.0019
 G3    V2   psi1    0.0016  0.0019  0.928      0.012    0.1118    0.0018
 G3    V3   psi1    0.0018  0.0019  0.936      0.011    0.0018    0.0019
@@ -71,33 +71,33 @@ G3    V5   psi3   -0.0004  0.0013  0.958      0.009    0.0023    0.0014
 G3    V6   psi3   -0.0012  0.0015  0.938      0.011   -0.0001    0.0014
 G3    V7   psi3   -0.0109  0.0014  0.942      0.010    0.0023    0.0014
 G3    V8   psi3   -0.0027  0.0014  0.946      0.010   -0.0045    0.0014
-G3    V1   tau     0.0030  0.0023  0.948      0.010        NA        NA
-G3    V2   tau     0.0061  0.0023  0.942      0.010        NA        NA
-G3    V3   tau    -0.0076  0.0023  0.942      0.010        NA        NA
-G3    V4   tau     0.1963  0.0023  0.022      0.007        NA        NA
-G3    V5   tau     0.0023  0.0023  0.950      0.010        NA        NA
-G3    V6   tau     0.0018  0.0024  0.956      0.009        NA        NA
-G3    V7   tau    -0.0051  0.0023  0.942      0.010        NA        NA
-G3    V8   tau     0.0047  0.0022  0.948      0.010        NA        NA
+G3    V1   tau     0.0033  0.0026  0.944      0.010        NA        NA
+G3    V2   tau     0.0066  0.0026  0.944      0.010        NA        NA
+G3    V3   tau    -0.0028  0.0026  0.940      0.011        NA        NA
+G3    V4   tau     0.2330  0.0026  0.014      0.005        NA        NA
+G3    V5   tau     0.0025  0.0026  0.944      0.010        NA        NA
+G3    V6   tau     0.0018  0.0027  0.954      0.009        NA        NA
+G3    V7   tau    -0.0093  0.0027  0.948      0.010        NA        NA
+G3    V8   tau     0.0050  0.0026  0.946      0.010        NA        NA
 ")
 
 app <- read.table(header = TRUE, stringsAsFactors = FALSE, text = "
 analysis      x    tau     lo     hi
-binary       12  -0.83  -0.98  -0.62
-binary       18  -2.08  -2.42  -1.69
-binary       24  -3.42  -4.04  -2.69
-binary       30  -4.57  -5.88  -3.18
-continue     12  -0.79  -0.94  -0.57
-continue     18  -2.02  -2.38  -1.57
-continue     24  -3.44  -4.13  -2.69
-continue     30  -4.78  -6.05  -3.47
-taper        12  -0.79  -1.04  -0.45
-taper        18  -1.93  -2.45  -1.08
-taper        24  -3.05  -4.20  -1.52
-taper        30  -3.83  -6.24  -1.13
-duration   13.8  -5.23  -6.80  -3.65
-duration   34.4  -4.85  -6.19  -3.46
-duration  116.9  -3.48  -5.46  -0.92
+binary        12  -0.93  -1.27  -0.60
+binary        18  -2.48  -3.34  -1.78
+binary        24  -4.36  -5.72  -3.12
+binary        30  -6.27  -8.54  -4.11
+continue      12  -0.88  -1.19  -0.55
+continue      18  -2.41  -3.16  -1.66
+continue      24  -4.35  -5.68  -3.05
+continue      30  -6.45  -8.72  -4.33
+taper         12  -0.84  -1.20  -0.41
+taper         18  -2.21  -3.17  -1.06
+taper         24  -3.74  -5.46  -1.59
+taper         30  -5.13  -8.47  -1.54
+duration    13.8  -7.26 -10.26  -4.58
+duration    34.4  -6.71  -9.26  -4.55
+duration   116.9  -4.62  -8.51  -0.86
 ")
 
 stopifnot(nrow(sim) == 64, nrow(app) == 15)
@@ -258,14 +258,18 @@ fig_application <- function(file = "fig_application.pdf", panels = c("a", "b"), 
   heading <- c(a = "Continue vs. stop", b = "Three treatment levels",
                c = "At 30 months, by duration")
 
+  ## top of the vertical axis: the next whole month above the largest upper limit drawn
+  drawn <- unlist(list(a = "binary", b = c("continue", "taper"), c = "duration")[panels])
+  ytop <- ceiling(max(app$upper[app$analysis %in% drawn]))
+
   panel <- function(k, xlim, at, labels, title, xlab) {
     par(mai = c(0.58, if (k == 1) l1 else l2, 0.36, rgt))
-    plot(NA, xlim = xlim, ylim = c(-0.3, 7.2), axes = FALSE, xlab = "", ylab = "", yaxs = "i")
-    abline(h = 1:7, col = col_grid, lwd = 0.6)
+    plot(NA, xlim = xlim, ylim = c(-0.3, ytop + 0.2), axes = FALSE, xlab = "", ylab = "", yaxs = "i")
+    abline(h = seq_len(ytop), col = col_grid, lwd = 0.6)
     abline(h = 0, col = col_rule, lwd = 0.8)
     axis(1, at = at, labels = labels, tcl = -0.2, mgp = c(1.5, 0.4, 0), lwd = 0,
          lwd.ticks = 0.6, col.axis = "grey30")
-    axis(2, at = 0:7, labels = (k == 1), las = 1, tcl = -0.2, mgp = c(1.5, 0.5, 0), lwd = 0,
+    axis(2, at = 0:ytop, labels = (k == 1), las = 1, tcl = -0.2, mgp = c(1.5, 0.5, 0), lwd = 0,
          lwd.ticks = 0.6, col.axis = "grey30")
     box(bty = "l", col = col_rule, lwd = 0.6)
     mtext(title, side = 3, line = 0.5, adj = 0, cex = 1.05)

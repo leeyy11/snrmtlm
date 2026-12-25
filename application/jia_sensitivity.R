@@ -86,8 +86,6 @@ for (nm in c("primary", names(V))) {
   cat(sprintf("  %-8s %10.3f %14d %16d %10d\n", nm, r$point$viol,
               sum(r$overlap[, "n_lt05"]), sum(r$overlap[, "n_gt95"]), r$nfail)) 
 }
-cat("\nreading: movements small against the primary CI at every common m\n")
-cat("=> primary robust to the e-saturation, censoring-tail and chaq flags.\n")
 sink()
 cat("\nwritten: jia_sens_table.txt (plus per-variant results files)\n")
 rm(list = intersect(c("JIA", "JIA_ARGS", "JIA_OVERRIDE"), ls(envir = globalenv())), envir = globalenv())

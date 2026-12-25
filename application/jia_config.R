@@ -48,5 +48,16 @@ JIA <- list(
 
   ## ----- data handling ---------------------------------------------------------
   locf_max_windows = 6L,
-  min_risk_per_k   = 20L
+  min_risk_per_k   = 20L,
+
+  ## ----- timeline coding rules (see jia_prepare.R) --------------------------
+  ## Which dose records may define the decision of the interval in which the flare occurs:
+  ##   "last_in_window"         every record of that six-month window
+  ##   "before_flare"           records dated after the flare are not used
+  ##   "strictly_before_flare"  records dated on or after the flare date are not used
+  flare_window_rule = "before_flare",
+  ## Who counts as followed to the end without a flare:
+  ##   "last_decision"  last seen at or after the last decision time, (M-1) x int_months
+  ##   "horizon"        last seen at or after the horizon, M x int_months; otherwise C = M-1
+  complete_rule     = "horizon"
 )

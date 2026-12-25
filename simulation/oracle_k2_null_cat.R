@@ -115,10 +115,6 @@ if (length(fs)) {
       for (j in 1:(J * RB)) { dlt <- rows[[paste0("psi", j)]][mm[ok2]] - res[ok2, j]
         cat(sprintf("  psi_%d: K2 - oracle  mean %+0.4f  SD %.4f  MCSE %.4f\n",
             j, mean(dlt), sd(dlt), sd(dlt)/sqrt(sum(ok2)))) }
-      cat("\nVERDICT GUIDE: oracle biases all <= 2 MCSE of zero AND paired K2-oracle\n",
-          "differences of the excursion's size and sign  =>  attribute the K2-G4null\n",
-          "flag to the ICE approximation + multiplicity.\n",
-          "Oracle itself >= 2 MCSE on the same coordinate  =>  not the ICE chain; another mechanism must be found.\n")
     }
   } else cat("\n(no shards_arraycat_G4null found here -- paired section skipped)\n")
 }

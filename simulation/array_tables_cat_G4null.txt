@@ -1,4 +1,4 @@
-G4 ARRAY | G4null | cells 1,2,3,4,5,6,7 x 500 reps | n=6000 S=400 | 2026-10-21-cat on 2026-10-08 | truths array_truths_cat_G4null.rds | 2026-10-25 17:24:05
+G4 ARRAY | G4null | cells 1,2,3,4,5,6,7 x 500 reps | n=6000 S=400 | 2026-10-21-cat-PROPOSED on 2026-12-21 | truths array_truths_cat_G4null.rds | 2026-12-23 02:30:31
 targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
 
 ---- CELL K1 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -19,9 +19,9 @@ targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
       level 2 v=+0: bias   0.00034  ESE  0.07262  MCSE  0.00325  (target 0.00000)
       level 2 v=+1: bias   0.00362  ESE  0.10640  MCSE  0.00476  (target 0.00000)
   (3) tau-hat(M) by level:
-      level 1: mean   0.00228  bias   0.00228  ESE  0.06574  MCSE  0.00294  cover(perc) 0.944 [0.010]  PSD/ESD 1.011 [0.032]  CI width  0.2578
-      level 2: mean   0.00029  bias   0.00029  ESE  0.06438  MCSE  0.00288  cover(perc) 0.936 [0.011]  PSD/ESD 0.974 [0.031]  CI width  0.2433
-      diff   : mean  -0.00200  bias  -0.00200  ESE  0.06960  MCSE  0.00311  cover(perc) 0.946
+      level 1: mean   0.00212  bias   0.00212  ESE  0.07410  MCSE  0.00331  cover(perc) 0.944 [0.010]  PSD/ESD 1.009 [0.032]  CI width  0.2902
+      level 2: mean  -0.00007  bias  -0.00007  ESE  0.07217  MCSE  0.00323  cover(perc) 0.934 [0.011]  PSD/ESD 0.976 [0.031]  CI width  0.2730
+      diff   : mean  -0.00219  bias  -0.00219  ESE  0.07780  MCSE  0.00348  cover(perc) 0.944
   diagnostics: median sv_ratio 6.07e-03 | kappa median 164.8 p90 169.0 | min propensity (median over reps) 0.0114 | viol rate 0.0069
 
 ---- CELL K2 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -42,9 +42,9 @@ targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
       level 2 v=+0: bias   0.00147  ESE  0.07215  MCSE  0.00323  (target 0.00000)
       level 2 v=+1: bias   0.00970  ESE  0.10689  MCSE  0.00478  (target 0.00000)
   (3) tau-hat(M) by level:
-      level 1: mean  -0.00215  bias  -0.00215  ESE  0.06531  MCSE  0.00292  cover(perc) 0.942 [0.010]  PSD/ESD 1.015 [0.032]  CI width  0.2573
-      level 2: mean   0.00107  bias   0.00107  ESE  0.06397  MCSE  0.00286  cover(perc) 0.936 [0.011]  PSD/ESD 0.977 [0.031]  CI width  0.2423
-      diff   : mean   0.00322  bias   0.00322  ESE  0.06963  MCSE  0.00311  cover(perc) 0.948
+      level 1: mean  -0.00278  bias  -0.00278  ESE  0.07363  MCSE  0.00329  cover(perc) 0.944 [0.010]  PSD/ESD 1.014 [0.032]  CI width  0.2896
+      level 2: mean   0.00092  bias   0.00092  ESE  0.07171  MCSE  0.00321  cover(perc) 0.936 [0.011]  PSD/ESD 0.978 [0.031]  CI width  0.2721
+      diff   : mean   0.00369  bias   0.00369  ESE  0.07786  MCSE  0.00348  cover(perc) 0.946
   diagnostics: median sv_ratio 6.07e-03 | kappa median 164.6 p90 168.8 | min propensity (median over reps) 0.0305 | viol rate 0.0069
 
 ---- CELL K3 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -65,9 +65,9 @@ targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
       level 2 v=+0: bias   0.00367  ESE  0.07278  MCSE  0.00325  (target 0.00000)
       level 2 v=+1: bias   0.00449  ESE  0.10645  MCSE  0.00476  (target 0.00000)
   (3) tau-hat(M) by level:
-      level 1: mean  -0.00016  bias  -0.00016  ESE  0.06611  MCSE  0.00296  cover(perc) 0.942 [0.010]  PSD/ESD 1.009 [0.032]  CI width  0.2589
-      level 2: mean   0.00334  bias   0.00334  ESE  0.06449  MCSE  0.00288  cover(perc) 0.934 [0.011]  PSD/ESD 0.976 [0.031]  CI width  0.2443
-      diff   : mean   0.00351  bias   0.00351  ESE  0.07055  MCSE  0.00316  cover(perc) 0.946
+      level 1: mean  -0.00057  bias  -0.00057  ESE  0.07451  MCSE  0.00333  cover(perc) 0.944 [0.010]  PSD/ESD 1.008 [0.032]  CI width  0.2914
+      level 2: mean   0.00330  bias   0.00330  ESE  0.07229  MCSE  0.00323  cover(perc) 0.934 [0.011]  PSD/ESD 0.978 [0.031]  CI width  0.2742
+      diff   : mean   0.00387  bias   0.00387  ESE  0.07886  MCSE  0.00353  cover(perc) 0.946
   diagnostics: median sv_ratio 6.04e-03 | kappa median 165.6 p90 169.9 | min propensity (median over reps) 0.0165 | viol rate 0.0069
 
 ---- CELL K4 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -88,9 +88,9 @@ targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
       level 2 v=+0: bias   0.29198  ESE  0.06994  MCSE  0.00313  (target 0.00000)
       level 2 v=+1: bias   0.32451  ESE  0.10459  MCSE  0.00468  (target 0.00000)
   (3) tau-hat(M) by level:
-      level 1: mean   0.17525  bias   0.17525  ESE  0.06753  MCSE  0.00302  cover(perc) 0.262 [0.020]  PSD/ESD 1.008 [0.032]  CI width  0.2643
-      level 2: mean   0.25990  bias   0.25990  ESE  0.06161  MCSE  0.00276  cover(perc) 0.016 [0.006]  PSD/ESD 0.996 [0.032]  CI width  0.2376
-      diff   : mean   0.08464  bias   0.08464  ESE  0.06896  MCSE  0.00308  cover(perc) 0.770
+      level 1: mean   0.19286  bias   0.19286  ESE  0.07469  MCSE  0.00334  cover(perc) 0.270 [0.020]  PSD/ESD 1.009 [0.032]  CI width  0.2927
+      level 2: mean   0.28624  bias   0.28624  ESE  0.06815  MCSE  0.00305  cover(perc) 0.016 [0.006]  PSD/ESD 0.997 [0.032]  CI width  0.2631
+      diff   : mean   0.09338  bias   0.09338  ESE  0.07733  MCSE  0.00346  cover(perc) 0.778
   diagnostics: median sv_ratio 6.34e-03 | kappa median 157.6 p90 161.4 | min propensity (median over reps) 0.0305 | viol rate 0.0000
 
 ---- CELL K5 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -111,9 +111,9 @@ targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
       level 2 v=+0: bias   0.00022  ESE  0.07208  MCSE  0.00322  (target 0.00000)
       level 2 v=+1: bias   0.00279  ESE  0.10363  MCSE  0.00463  (target 0.00000)
   (3) tau-hat(M) by level:
-      level 1: mean   0.00184  bias   0.00184  ESE  0.06487  MCSE  0.00290  cover(perc) 0.948 [0.010]  PSD/ESD 1.014 [0.032]  CI width  0.2552
-      level 2: mean   0.00020  bias   0.00020  ESE  0.06397  MCSE  0.00286  cover(perc) 0.934 [0.011]  PSD/ESD 0.973 [0.031]  CI width  0.2413
-      diff   : mean  -0.00164  bias  -0.00164  ESE  0.06931  MCSE  0.00310  cover(perc) 0.946
+      level 1: mean   0.00161  bias   0.00161  ESE  0.07310  MCSE  0.00327  cover(perc) 0.948 [0.010]  PSD/ESD 1.013 [0.032]  CI width  0.2871
+      level 2: mean  -0.00017  bias  -0.00017  ESE  0.07168  MCSE  0.00321  cover(perc) 0.934 [0.011]  PSD/ESD 0.974 [0.031]  CI width  0.2708
+      diff   : mean  -0.00178  bias  -0.00178  ESE  0.07745  MCSE  0.00346  cover(perc) 0.948
   diagnostics: median sv_ratio 6.07e-03 | kappa median 164.6 p90 168.7 | min propensity (median over reps) 0.0114 | viol rate 0.0069
 
 ---- CELL K6 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -134,9 +134,9 @@ targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
       level 2 v=+0: bias  -0.07600  ESE  0.07459  MCSE  0.00334  (target 0.00000)
       level 2 v=+1: bias  -0.09576  ESE  0.10908  MCSE  0.00488  (target 0.00000)
   (3) tau-hat(M) by level:
-      level 1: mean  -0.03849  bias  -0.03849  ESE  0.06828  MCSE  0.00305  cover(perc) 0.900 [0.013]  PSD/ESD 1.001 [0.032]  CI width  0.2652
-      level 2: mean  -0.06624  bias  -0.06624  ESE  0.06607  MCSE  0.00295  cover(perc) 0.838 [0.016]  PSD/ESD 0.975 [0.031]  CI width  0.2498
-      diff   : mean  -0.02775  bias  -0.02775  ESE  0.07242  MCSE  0.00324  cover(perc) 0.920
+      level 1: mean  -0.04419  bias  -0.04419  ESE  0.07752  MCSE  0.00347  cover(perc) 0.900 [0.013]  PSD/ESD 0.998 [0.032]  CI width  0.3003
+      level 2: mean  -0.07577  bias  -0.07577  ESE  0.07454  MCSE  0.00333  cover(perc) 0.834 [0.017]  PSD/ESD 0.976 [0.031]  CI width  0.2823
+      diff   : mean  -0.03158  bias  -0.03158  ESE  0.08104  MCSE  0.00362  cover(perc) 0.920
   diagnostics: median sv_ratio 6.13e-03 | kappa median 163.2 p90 167.9 | min propensity (median over reps) 0.0114 | viol rate 0.0065
 
 ---- CELL K7 (blip dose, p=3, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -154,9 +154,9 @@ targets: tau_gform(M) by level = (-8e-04, 0.001); diff = 0.0018
       level 2 v=+0: bias   0.00101  ESE  0.07108  MCSE  0.00318  (target 0.00000)
       level 2 v=+1: bias  -0.00062  ESE  0.10592  MCSE  0.00474  (target 0.00000)
   (3) tau-hat(M) by level:
-      level 1: mean   0.00075  bias   0.00075  ESE  0.03145  MCSE  0.00141  cover(perc) 0.936 [0.011]  PSD/ESD 0.983 [0.031]  CI width  0.1199
-      level 2: mean   0.00111  bias   0.00111  ESE  0.06284  MCSE  0.00281  cover(perc) 0.936 [0.011]  PSD/ESD 0.983 [0.031]  CI width  0.2394
-      diff   : mean   0.00036  bias   0.00036  ESE  0.03139  MCSE  0.00140  cover(perc) 0.936
+      level 1: mean   0.00057  bias   0.00057  ESE  0.03530  MCSE  0.00158  cover(perc) 0.938 [0.011]  PSD/ESD 0.983 [0.031]  CI width  0.1345
+      level 2: mean   0.00074  bias   0.00074  ESE  0.07056  MCSE  0.00316  cover(perc) 0.938 [0.011]  PSD/ESD 0.983 [0.031]  CI width  0.2688
+      diff   : mean   0.00017  bias   0.00017  ESE  0.03526  MCSE  0.00158  cover(perc) 0.940
   K7 representation error at m = M: dose 0.0008/0.0010 | unstructured 0.0008/0.0010 | ratio dose/unstructured 1.00/1.00
       absolute rep. error at m = M [gform MC err]: dose 0.0008 [0.0012] / 0.0010 [0.0006] | unstructured 0.0008 [0.0012] / 0.0010 [0.0006]
       relative to |tau_gform(M)|: dose 1.000/1.000 | unstructured 1.000/1.000

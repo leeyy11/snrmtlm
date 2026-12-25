@@ -11,7 +11,7 @@
 ##
 ## ============================================================================
 suppressPackageStartupMessages({ library(stats); library(splines) })
-PIPE_VERSION <- "2026-10-08"  # version tag written into every result file
+PIPE_VERSION <- "2026-12-21"  # version tag written into every result file
 ## Ridge: Sigma_psi^-1 = RIDGE_EPS I, a numerical regularization chosen to be
 ## negligible. A larger ridge (Sigma_psi = 100 I, i.e. Sigma^-1 = 0.01 I) is
 ## informative along the weakly identified (s, s^2) direction at the
@@ -67,7 +67,7 @@ Yu    <- function(d, u) (d$T >= u) & (d$C >= u - 1)
 Du    <- function(d, u) as.integer(d$C == u - 1)
 delKm <- function(d, m) { thr <- ifelse(d$T <= m, d$T - 1, m); d$C >= thr }
 Tm    <- function(d, m) pmin(d$T, m)
-Aat   <- function(d, k) NZ(d$A[, k + 1])             # treated as 0 where unobserved/after death
+Aat   <- function(d, k) NZ(d$A[, k + 1])             
 Lat   <- function(d, k) NZ(d$L[, k + 1])
 
 ## ---------------------------------------------------------------------------
@@ -122,9 +122,9 @@ fit_ICE <- function(d, W, route = "correct") {
   if (is.null(rb)) stop("fit_ICE: unknown mu route ", route)
   out <- vector("list", M)
   for (m in 1:M) {
-    G1 <- matrix(NA_real_, d$n, m); Gb <- matrix(NA_real_, d$n, m)         # scalar (time lost)
-    F1 <- vector("list", m); Fb <- vector("list", m)                       # vector (dose), n x RB
-    fbar_next <- rep(0, d$n); Fbar_next <- matrix(0, d$n, RB)              # terminal: 0 on {T>m}
+    G1 <- matrix(NA_real_, d$n, m); Gb <- matrix(NA_real_, d$n, m)         
+    F1 <- vector("list", m); Fb <- vector("list", m)                       
+    fbar_next <- rep(0, d$n); Fbar_next <- matrix(0, d$n, RB)              
     fits <- vector("list", m)
     for (j in (m-1):0) {
       ## STAGE 1: two regressions on response-independent risk sets.
@@ -172,7 +172,7 @@ qfix_ICE <- function(d, W, ice, route = "correct") {
       Oj <- which(obsK(d, j))                           
       if (u == m) {                                     
         ice[[m]]$G1[Oj, u] <- 0
-        ice[[m]]$F1[[u]][Oj, ] <- Aat(d, j)[Oj] * Bfun(j, m, d$V0[Oj])   # = 0 by the vanishing basis
+        ice[[m]]$F1[[u]][Oj, ] <- Aat(d, j)[Oj] * Bfun(j, m, d$V0[Oj])   
         next
       }
       R2 <- which(obsK(d, u))                           
@@ -253,7 +253,7 @@ route_c <- function(mu0, psi, V0, W, tol = 1e-8) {
     r0 <- mu0[i, ]; r0[1] <- 0; p0 <- project_cone(r0); viol <- viol + (max(abs(p0 - r0)) > tol)
     r <- p0
     for (k in 0:(M-2)) {
-      Sk <- 1 - (r[k+2] - r[k+1])
+      Sk <- if (k == 0L) 1 else 1 - (r[k+1] - r[k])
       if (k+2 <= M) for (m in (k+2):M) r[m] <- r[m] + Sk * sum(Bfun(k, m, V0[i]) * psi)
       r <- project_cone(r)
     }
@@ -261,6 +261,14 @@ route_c <- function(mu0, psi, V0, W, tol = 1e-8) {
   }
   list(tauL0 = tauL0, tauhat = colSums(W * tauL0)/sum(W), viol_rate = viol/n)
 }
+## Self-test of route_c against a hand calculation with Web Algorithm 5. 
+## Sourcing this file stops with an error if route_c does not reproduce it.
+if (M == 5L && RB == 3L) local({
+  got  <- route_c(matrix(c(0, 0.10, 0.30, 0.60, 1.00), 1), c(-0.15, 0, 0), V0 = 0, W = 1)$tauL0[1, ]
+  want <- c(0, -0.03, -0.0879, -0.171537, -0.27868311)
+  if (max(abs(got - want)) > 1e-10)
+    stop("route_c self-test failed: got ", paste(signif(got, 8), collapse = " "))
+})
 mu0_of <- function(ice, psi) sapply(1:M, function(m) NZ(ice[[m]]$Gb[, 1]) - NZ(ice[[m]]$Fb[[1]]) %*% psi)
 vsmooth <- function(tauL0, V0, W, vgrid) sapply(1:M, function(m) {
   f <- lm(tauL0[, m] ~ ns(V0, df = 3), weights = W); predict(f, newdata = data.frame(V0 = vgrid)) })

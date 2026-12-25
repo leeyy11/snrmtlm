@@ -28,7 +28,9 @@ one_rep <- function(rep) {
 outfile <- "nscale_k1s_g4s.rds"
 if (!SCORE_ONLY) {
   done <- if (file.exists(outfile)) readRDS(outfile) else
-          list(res = matrix(NA_real_, 0, p + 2), reps = integer(0))
+          list(res = matrix(NA_real_, 0, p + 2), reps = integer(0), version = PIPE_VERSION)
+  if (!identical(done$version, PIPE_VERSION))
+    stop(outfile, " was written by another pipeline version -- move it away before rerunning")
   todo <- setdiff(1:NREP, done$reps)
   cat(sprintf(">>> n-scaling K1-S | n=%d | %d of %d reps to run | %s on %s | %s\n",
               NBIG, length(todo), NREP, CAT_VERSION, PIPE_VERSION, format(Sys.time())))
@@ -52,7 +54,7 @@ if (file.exists(outfile)) {
   for (l in 1:2) { e <- res[, paste0("tau", l)] - TR$tau_star[l, M]
     cat(sprintf("tau_%d(M): bias %+0.4f  ESE %.4f  MCSE %.4f\n",
         l, mean(e), sd(res[, paste0("tau", l)]), sd(res[, paste0("tau", l)]) / sqrt(nrow(res)))) }
-  cat("\nREAD-OUT: ratios near 0.25 on psi_1/psi_2/psi_5 => O(1/n) solve/assembly term,\n",
+  cat("\nReading: ratios near 0.25 on psi_1/psi_2/psi_5 => O(1/n) solve/assembly term,\n",
       "adjudication closes as the finite-sample remainder; ratios near 1 => fixed\n",
-      "target/moment error, which must be investigated.\n")
+      "target/moment error.\n")
 }

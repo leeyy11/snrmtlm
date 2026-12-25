@@ -55,10 +55,23 @@ if (any(!is.na(fl) & fl <= 0)) stop("flare at or before baseline for some subjec
 Tg <- ifelse(is.na(fl), Inf, ceiling(fl / len))         
 Tg[Tg > M_J] <- Inf                                     
 Ck <- pmin(floor(lfu / len), M_J - 1)                   
-Cg <- ifelse(floor(lfu / len) >= M_J - 1 | (is.finite(Tg) & lfu >= (Tg - 1) * len), Inf, Ck)
+rule_cf <- if (is.null(cfg$complete_rule)) "last_decision" else cfg$complete_rule
+stopifnot(rule_cf %in% c("last_decision", "horizon"))
+seen_end <- if (rule_cf == "horizon") lfu >= M_J * len else floor(lfu / len) >= M_J - 1
+Cg <- ifelse(seen_end | (is.finite(Tg) & lfu >= (Tg - 1) * len), Inf, Ck)
 Tobs <- ifelse(is.finite(Tg) & is.finite(Cg) & Tg > Cg + 1, Inf, Tg)   
 
 
+rule_fw <- if (is.null(cfg$flare_window_rule)) "last_in_window" else cfg$flare_window_rule
+stopifnot(rule_fw %in% c("last_in_window", "before_flare", "strictly_before_flare"))
+flr <- dat[[cfg$flare_col]]; tmr <- dat[[cfg$time_col]]
+keep_rec <- switch(rule_fw,
+  last_in_window        = rep(TRUE, nrow(dat)),
+  before_flare          = is.na(flr) | tmr <= flr,
+  strictly_before_flare = is.na(flr) | tmr < flr | tmr == 0)
+cat(sprintf(">>> flare_window_rule = %s: %d dose record(s) not used | complete_rule = %s: %d subject(s) with C = M-1\n",
+            rule_fw, sum(!keep_rec), rule_cf, sum(Cg == M_J - 1)))
+dat <- dat[keep_rec, ]
 dat$.k <- floor(dat[[cfg$time_col]] / len)              
 dat <- dat[dat$.k >= 0 & dat$.k <= M_J - 1, ]
 ord <- order(dat[[cfg$id_col]], dat[[cfg$time_col]])

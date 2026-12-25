@@ -1,4 +1,4 @@
-G4 ARRAY | G4R | cells 8,9,10 x 500 reps | n=6000 S=400 | 2026-10-21-cat on 2026-10-08 | truths array_truths_cat_G4R.rds | 2026-10-25 17:29:19
+G4 ARRAY | G4R | cells 8,9,10 x 500 reps | n=6000 S=400 | 2026-10-21-cat-PROPOSED on 2026-12-21 | truths array_truths_cat_G4R.rds | 2026-12-23 02:31:01
 targets: tau_gform(M) by level = (-0.2126, -0.3862); diff = -0.1736
 
 ---- CELL K8 (blip unstructured, p=6, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -19,9 +19,9 @@ targets: tau_gform(M) by level = (-0.2126, -0.3862); diff = -0.1736
       level 2 v=+0: bias   0.00339  ESE  0.05911  MCSE  0.00264  (target -0.37554)
       level 2 v=+1: bias   0.00301  ESE  0.08852  MCSE  0.00396  (target -0.56687)
   (3) tau-hat(M) by level:
-      level 1: mean  -0.16584  bias   0.00016  ESE  0.13570  MCSE  0.00607  cover(perc) 0.962 [0.009]  PSD/ESD 1.061 [0.034]  CI width  0.5568
-      level 2: mean  -0.30914  bias   0.00059  ESE  0.05078  MCSE  0.00227  cover(perc) 0.928 [0.012]  PSD/ESD 0.967 [0.031]  CI width  0.1904
-      diff   : mean  -0.14329  bias   0.00043  ESE  0.13779  MCSE  0.00616  cover(perc) 0.956
+      level 1: mean  -0.19638  bias   0.00016  ESE  0.15545  MCSE  0.00695  cover(perc) 0.956 [0.009]  PSD/ESD 1.058 [0.034]  CI width  0.6359
+      level 2: mean  -0.37117  bias   0.00130  ESE  0.05991  MCSE  0.00268  cover(perc) 0.924 [0.012]  PSD/ESD 0.967 [0.031]  CI width  0.2246
+      diff   : mean  -0.17479  bias   0.00114  ESE  0.15691  MCSE  0.00702  cover(perc) 0.956
   diagnostics: median sv_ratio 2.15e-03 | kappa median 465.5 p90 496.0 | min propensity (median over reps) 0.0037 | viol rate 0.0024
 
 ---- CELL K8c (blip unstructured, p=3, J=1) ---- (500/500 clean, 0 fitting failures)
@@ -31,8 +31,8 @@ targets: tau_gform(M) by level = (-0.2126, -0.3862); diff = -0.1736
       psi_2     0.0046    0.0807    0.0036    0.938 [0.011]        0.948     0.973 [0.031]
       psi_3    -0.0006    0.0328    0.0015    0.934 [0.011]        0.948     0.978 [0.031]
   (3) tau-hat(M) by level:
-      level 1: mean  -0.30162  bias   0.00085  ESE  0.04961  MCSE  0.00222  cover(perc) 0.926 [0.012]  PSD/ESD 0.978 [0.031]  CI width  0.1881
-  K8c merged contrast (STOCHASTIC regime, Web App. C.6): tau_gform(M) = -0.3766 [gform MC err 0.0005] | rep. error |tau_star - tau_gform|(M) = 0.0741
+      level 1: mean  -0.36178  bias   0.00156  ESE  0.05871  MCSE  0.00263  cover(perc) 0.930 [0.011]  PSD/ESD 0.977 [0.031]  CI width  0.2222
+  K8c merged contrast (STOCHASTIC regime, Web Appendix C.4): tau_gform(M) = -0.3766 [gform MC err 0.0005] | rep. error |tau_star - tau_gform|(M) = 0.0132
   diagnostics: median sv_ratio 1.52e-02 | kappa median 65.9 p90 66.7 | min propensity (median over reps) 0.0177 | viol rate 0.0024
 
 ---- CELL K8d (blip dose, p=3, J=2) ---- (500/500 clean, 0 fitting failures)
@@ -50,9 +50,9 @@ targets: tau_gform(M) by level = (-0.2126, -0.3862); diff = -0.1736
       level 2 v=+0: bias   0.00596  ESE  0.05867  MCSE  0.00262  (target -0.37543)
       level 2 v=+1: bias   0.00035  ESE  0.08727  MCSE  0.00390  (target -0.56633)
   (3) tau-hat(M) by level:
-      level 1: mean  -0.14941  bias   0.00162  ESE  0.02409  MCSE  0.00108  cover(perc) 0.934 [0.011]  PSD/ESD 0.968 [0.031]  CI width  0.0905
-      level 2: mean  -0.30652  bias   0.00311  ESE  0.05040  MCSE  0.00225  cover(perc) 0.930 [0.011]  PSD/ESD 0.967 [0.031]  CI width  0.1892
-      diff   : mean  -0.15712  bias   0.00150  ESE  0.02633  MCSE  0.00118  cover(perc) 0.932
+      level 1: mean  -0.17724  bias   0.00211  ESE  0.02861  MCSE  0.00128  cover(perc) 0.936 [0.011]  PSD/ESD 0.967 [0.031]  CI width  0.1073
+      level 2: mean  -0.36851  bias   0.00384  ESE  0.05948  MCSE  0.00266  cover(perc) 0.930 [0.011]  PSD/ESD 0.966 [0.031]  CI width  0.2228
+      diff   : mean  -0.19127  bias   0.00172  ESE  0.03091  MCSE  0.00138  cover(perc) 0.930
   diagnostics: median sv_ratio 1.51e-02 | kappa median 66.1 p90 66.9 | min propensity (median over reps) -0.3173 | viol rate 0.0024
 
 K8 vs K1(G4P): ESD(psi_1) ratio 2.41 (bar >= 3) | kappa ratio 2.8 (bar >= 2.5, revised from 10 after the overlap gate: 2.9x observed at n=6000) | K8d ESD(psi_1) ratio 0.91 (bar <= 1.5)

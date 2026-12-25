@@ -1,17 +1,15 @@
 ## ============================================================================
 ## run_oracle.R -- oracle duplicate of cell V5 (V5*) under the survivor-
 ## conditioned oracle assembly. DIAGNOSTIC run for the residual bias of
-## psi_2 in V5 of layer G3; it does not modify the pipeline.
+## psi_2 in V5 of layer G3.
 ##
 ## Design (prespecified):
 ##   oracle arm : build_oracle_ice_surv() -- EXACT survivor-conditioned q
 ##                components (oracle_stage1_surv, T>u via suppressed
 ##                interval-u failure draw) + oracle centering; fed to the
-##                UNMODIFIED assemble(). NO qfix_ICE here: applying it would
-##                overwrite the exact oracle slots with regression
-##                approximations and defeat the comparison.
+##                UNMODIFIED assemble().
 ##   working arm: the production array already on disk (shards_array_<layer>,
-##                qfix_ICE regression-approximated q) -- NOT rerun.
+##                qfix_ICE regression-approximated q).
 ##   pairing    : same seeds 70000+rep, so working-minus-oracle per replicate
 ##                isolates the approximation component.
 ## Reading of the result:
@@ -29,11 +27,10 @@ NREP  <- 500L; SPROD <- 400L; NPROD <- 6000L
 reps  <- seq.int((task - 1L) * RPT + 1L, min(task * RPT, NREP)); stopifnot(length(reps) >= 1)
 source("obs_pipeline.R"); source("truths.R")
 source("oracle_cells.R"); source("oracle_cells_v2.R")   
-stopifnot(PIPE_VERSION == "2026-10-08")   
+stopifnot(PIPE_VERSION == "2026-12-21")   
 cat(sprintf(">>> ORACLE (survivor-conditioned) %s cell V%d* task %d | reps %d..%d | n=%d S=%d nsim=%d | %s\n",
             layer, cellid, task, min(reps), max(reps), NPROD, SPROD, NSIM, format(Sys.time())))
 
-## identical to run_rep_oracle except the oracle object is the CORRECTED one
 run_rep_oracle_surv <- function(cell, rep, layer, n = 6000, S = 400, seed0 = 70000, nsim = 200) {
   d <- gen_obs(n, layer, seed = seed0 + rep)             
   orc <- build_oracle_ice_surv(d, layer, nsim = nsim)     

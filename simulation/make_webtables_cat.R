@@ -132,12 +132,12 @@ nv <- shs[sapply(shs, function(s) s$meta$cell == 1)]
 nv <- do.call(rbind, lapply(nv, `[[`, "rows"))
 cap6 <- sprintf(paste0("The restricted-transition cells K1-S and K2-S of variant G4-S ",
   "($n=6000$, $S=400$; replicates %s -- K1-S extended for the adjudication of ",
-  "Web Appendix C.6).  $\\hat{\\bm\\psi}$ vs the restricted-law projection targets ",
+  "Web Appendix C.4).  $\\hat{\\bm\\psi}$ vs the restricted-law projection targets ",
   "with the target-SE-inflated bar $2\\sqrt{\\mathrm{MCSE}^2+\\mathrm{SE}_{\\rm target}^2}$ ",
   "shown; the continuation panel gives $\\hat\\tau_\\ell(M)$ and the level ",
   "difference.  The naive-$e$ diagnostic (mean active probability an unrestricted ",
   "multinomial assigns to absorbed rows; truth $0$) averaged %s in K1-S, the ",
-  "recorded prediction miss discussed in Web Appendix C.6."),
+  "recorded prediction miss discussed in Web Appendix C.4."),
   paste(repct, collapse = ", "), f(mean(nv$naive_e_abs, na.rm = TRUE)))
 tex <- c(tex, "{\\color{blue}", "\\begin{footnotesize}",
   "\\begin{longtable}{llccccc}",

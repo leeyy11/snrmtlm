@@ -50,7 +50,7 @@ if (config == "G4null") {
 }
 merged <- NULL
 if (config == "G4R") {
-  cat(">>> merged (K8c) targets: STOCHASTIC merged regime, levels {1,2} (Web App. C.6)\n")
+  cat(">>> merged (K8c) targets: STOCHASTIC merged regime, levels {1,2} (Web Appendix C.4)\n")
   tgm <- truth_gform_merged_cat(config)
   cat(">>> tau_gform (merged):\n"); print(round(tgm$tau, 5))
   cat("two-seed diff:\n"); print(round(tgm$seed_diff, 5))
@@ -72,6 +72,6 @@ saveRDS(list(config = config, J = J, tau_gform = tg$tau, tau_gform_diff = tg$tau
              tau_gform_sd = tg$seed_diff, S = S, merged = merged,
              psi_star = psi_star, tau_star = tau_star, rep_err = rep_err, psi_se = psi_se,
              psi_N = PSI_N, psi_seeds = PSI_SEEDS,
-             par = PAR_CAT, CAT_VERSION = CAT_VERSION, stamp = Sys.time()),
+             par = PAR_CAT, CAT_VERSION = CAT_VERSION, pipe = PIPE_VERSION, stamp = Sys.time()),
         sprintf("array_truths_cat_%s.rds", config))
 cat(sprintf(">>> saved array_truths_cat_%s.rds\n", config))

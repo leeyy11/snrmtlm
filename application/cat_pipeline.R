@@ -15,14 +15,14 @@
 ##              or s(A_k) - sbar_k(H_k)  (scalar, dose blip)
 ##   dose     : Z_{k,m} = sum_j 1(A_j) (x) B(j,m,V0)   (n x J*RB)
 ## ============================================================================
-CAT_VERSION <- "2026-10-21-cat"   # version tag written into every result file
+CAT_VERSION <- "2026-10-21-cat-PROPOSED"   # version tag written into every result file
 stopifnot(exists("PIPE_VERSION"), exists("RIDGE_EPS"), exists("Bfun"), exists("NZ"),
           exists("fit_lm"), exists("fit_glm"), exists("pred"), exists("mkX"),
           exists("obsK"), exists("Yu"), exists("Du"), exists("delKm"), exists("Tm"),
           exists("Aat"), exists("Lat"), exists("Kpath"), exists("route_c"),
           exists("mu0_of"), exists("vsmooth"), exists("MASS_ginv"))
-if (PIPE_VERSION != "2026-10-08")
-  warning("cat_pipeline.R was written against PIPE_VERSION 2026-10-08; found ", PIPE_VERSION)
+if (PIPE_VERSION != "2026-12-21")
+  warning("cat_pipeline.R was written against PIPE_VERSION 2026-12-21; found ", PIPE_VERSION)
 
 ## ---------------------------------------------------------------------------
 ## 0. Level helpers

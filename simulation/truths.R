@@ -1,5 +1,5 @@
 ## ============================================================================
-## truths.R -- reference quantities for the three endpoints (Web Appendix C.3-C.4)
+## truths.R -- reference quantities for the three endpoints
 ##   tau_gform(m)        : two-seed g-formula truth, censoring off
 ##   S1_true(k | V0 bin) : oracle always-treat survival (column 2 target)
 ##   psi_proj            : K*_0-weighted root at the TRUE e on the uncensored cohort (G3 target)
@@ -40,8 +40,6 @@ psi_proj <- function(layer = "G3", N = 4e5, seed = 44) {
   d <- gen_obs(N, layer, seed); d$L <- d$Lat$L; d$A <- d$Lat$A; d$T <- d$Lat$T; d$C <- rep(Inf, N)  
   e <- list(ehat = sapply(0:(M-1), function(k) expit(PAR$alpha_e + 0.8*Lat(d,k) + 0.5*(if (k>0) Aat(d,k-1) else 0) + 0.3*d$V0)))
   K <- list(lam = matrix(0, N, M), cumlog = matrix(0, N, M))                     
-  ## with e exact, any H_k-measurable centering yields the same root: use centre="none" (mu = 0)
-  ## but weight each at-risk record by K*_0(k|H_k): fold the weight into a per-k reweighted assembly
   Ub <- 0; UM <- 0
   for (k in 0:(M-1)) { w_k <- Kstar0(d, k)
     dk <- d; ok <- obsK(d, k)                                                    
@@ -55,7 +53,6 @@ assemble_k <- function(d, W, e, K, k) {
     w <- W * res; b <- b + colSums(w * cm * B); Mm <- Mm + crossprod(w * B, Z) }
   list(b = b/n, M = Mm/n)
 }
-## true mu_{0,m}(L0; psi): E[c_m - Z_{0,m}' psi | L0, T>0] on the reference cohort, flexible regression
 mu0_true <- function(psi, layer = "G3", N = 4e5, seed = 55, newL0) {
   d <- gen_obs(N, layer, seed); Tl <- d$Lat$T
   sapply(1:M, function(m) { cm <- m - pmin(Tl, m); Z <- Reduce(`+`, lapply(0:(m-1), function(j) NZ(d$Lat$A[, j+1])*Bfun(j, m, d$V0)))
@@ -67,7 +64,6 @@ tau_proj <- function(psi, d_eval, W) {
   route_c(mu0, psi, d_eval$V0, W)$tauhat
 }
 
-## oracle mu*_{k,m}(H_k): nested forward simulation; W | L-history is Gaussian (W enters lambda_T only via L)
 post_W <- function(d, k, phi_AL) {            
   prec <- 1; num <- 0
   for (j in 0:k) { coef <- if (j == 0) 0.5 else 0.3

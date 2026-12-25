@@ -3,7 +3,7 @@
 ## nested restricted mean time lost model (SNRMTLM), binary treatment.
 ## ============================================================================
 suppressPackageStartupMessages({ library(stats); library(splines) })
-PIPE_VERSION <- "2026-10-08"  
+PIPE_VERSION <- "2026-12-21"  
 RIDGE_EPS <- 1e-4
 
 M  <- 5L; RB <- 3L
@@ -238,7 +238,7 @@ route_c <- function(mu0, psi, V0, W, tol = 1e-8) {
     r0 <- mu0[i, ]; r0[1] <- 0; p0 <- project_cone(r0); viol <- viol + (max(abs(p0 - r0)) > tol)
     r <- p0
     for (k in 0:(M-2)) {
-      Sk <- 1 - (r[k+2] - r[k+1])
+      Sk <- if (k == 0L) 1 else 1 - (r[k+1] - r[k])
       if (k+2 <= M) for (m in (k+2):M) r[m] <- r[m] + Sk * sum(Bfun(k, m, V0[i]) * psi)
       r <- project_cone(r)
     }
@@ -246,6 +246,14 @@ route_c <- function(mu0, psi, V0, W, tol = 1e-8) {
   }
   list(tauL0 = tauL0, tauhat = colSums(W * tauL0)/sum(W), viol_rate = viol/n)
 }
+## Self-test of route_c against a hand calculation with Web Algorithm 5
+## Sourcing this file stops with an error if route_c does not reproduce it.
+if (M == 5L && RB == 3L) local({
+  got  <- route_c(matrix(c(0, 0.10, 0.30, 0.60, 1.00), 1), c(-0.15, 0, 0), V0 = 0, W = 1)$tauL0[1, ]
+  want <- c(0, -0.03, -0.0879, -0.171537, -0.27868311)
+  if (max(abs(got - want)) > 1e-10)
+    stop("route_c self-test failed: got ", paste(signif(got, 8), collapse = " "))
+})
 mu0_of <- function(ice, psi) sapply(1:M, function(m) NZ(ice[[m]]$Gb[, 1]) - NZ(ice[[m]]$Fb[[1]]) %*% psi)
 vsmooth <- function(tauL0, V0, W, vgrid) sapply(1:M, function(m) {
   f <- lm(tauL0[, m] ~ ns(V0, df = 3), weights = W); predict(f, newdata = data.frame(V0 = vgrid)) })

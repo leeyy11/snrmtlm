@@ -1,5 +1,5 @@
-PRODUCTION ARRAY (PSD/ESD + MCSE; pipeline ridge eps 1e-04) | layer G3 | 8 cells x 500 reps | n=6000 S=400 | truths: array_truths_precise_G3.rds | 2026-10-09 02:41:26
-targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform printed in truths log
+PRODUCTION ARRAY (PSD/ESD + MCSE; pipeline ridge eps 1e-04) | layer G3 | 8 cells x 500 reps | n=6000 S=400 | truths: array_truths_precise_G3.rds | 2026-12-23 02:29:28
+targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.34635; tau_gform printed in truths log
 
 ---- CELL V1 ---- (500/500 clean, 0 fitting failures)
   (1) psi-hat vs target:
@@ -11,7 +11,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.00389  ESE  0.07837  MCSE  0.00350  (target -0.15936)
       v=+0: bias   0.00271  ESE  0.05758  MCSE  0.00258  (target -0.34679)
       v=+1: bias   0.00155  ESE  0.08291  MCSE  0.00371  (target -0.53321)
-  (3) tau-hat(M): bias   0.00300  ESE  0.05071  MCSE  0.00227  cover(perc) 0.948 [0.010]  PSD/ESD 0.990 [0.031]
+  (3) tau-hat(M): bias   0.00327  ESE  0.05827  MCSE  0.00261  cover(perc) 0.944 [0.010]  PSD/ESD 0.985 [0.031]
   diagnostics: median sv_ratio 1.62e-02 | mean pre-projection violation rate 0.0028
 
 ---- CELL V2 ---- (500/500 clean, 0 fitting failures)
@@ -24,7 +24,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.01144  ESE  0.07937  MCSE  0.00355  (target -0.15936)
       v=+0: bias   0.00605  ESE  0.05736  MCSE  0.00257  (target -0.34679)
       v=+1: bias   0.00070  ESE  0.08345  MCSE  0.00373  (target -0.53321)
-  (3) tau-hat(M): bias   0.00613  ESE  0.05047  MCSE  0.00226  cover(perc) 0.942 [0.010]  PSD/ESD 0.982 [0.031]
+  (3) tau-hat(M): bias   0.00662  ESE  0.05804  MCSE  0.00260  cover(perc) 0.944 [0.010]  PSD/ESD 0.977 [0.031]
   diagnostics: median sv_ratio 1.62e-02 | mean pre-projection violation rate 0.0028
 
 ---- CELL V3 ---- (500/500 clean, 0 fitting failures)
@@ -37,7 +37,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.00352  ESE  0.07935  MCSE  0.00355  (target -0.15936)
       v=+0: bias   0.00278  ESE  0.05767  MCSE  0.00258  (target -0.34679)
       v=+1: bias   0.00205  ESE  0.08431  MCSE  0.00377  (target -0.53321)
-  (3) tau-hat(M): bias  -0.00759  ESE  0.05163  MCSE  0.00231  cover(perc) 0.942 [0.010]  PSD/ESD 0.985 [0.031]
+  (3) tau-hat(M): bias  -0.00277  ESE  0.05873  MCSE  0.00263  cover(perc) 0.940 [0.011]  PSD/ESD 0.983 [0.031]
   diagnostics: median sv_ratio 1.62e-02 | mean pre-projection violation rate 0.0000
 
 ---- CELL V4 ---- (500/500 clean, 0 fitting failures)
@@ -50,7 +50,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.23764  ESE  0.07754  MCSE  0.00347  (target -0.15936)
       v=+0: bias   0.23535  ESE  0.05765  MCSE  0.00258  (target -0.34679)
       v=+1: bias   0.23310  ESE  0.08220  MCSE  0.00368  (target -0.53321)
-  (3) tau-hat(M): bias   0.19627  ESE  0.05144  MCSE  0.00230  cover(perc) 0.022 [0.007]  PSD/ESD 0.951 [0.030]
+  (3) tau-hat(M): bias   0.23303  ESE  0.05792  MCSE  0.00259  cover(perc) 0.014 [0.005]  PSD/ESD 0.950 [0.030]
   diagnostics: median sv_ratio 1.59e-02 | mean pre-projection violation rate 0.0000
 
 ---- CELL V5 ---- (500/500 clean, 0 fitting failures)
@@ -63,7 +63,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.00280  ESE  0.07834  MCSE  0.00350  (target -0.15936)
       v=+0: bias   0.00197  ESE  0.05725  MCSE  0.00256  (target -0.34679)
       v=+1: bias   0.00114  ESE  0.08183  MCSE  0.00366  (target -0.53321)
-  (3) tau-hat(M): bias   0.00232  ESE  0.05043  MCSE  0.00226  cover(perc) 0.950 [0.010]  PSD/ESD 0.991 [0.031]
+  (3) tau-hat(M): bias   0.00252  ESE  0.05794  MCSE  0.00259  cover(perc) 0.944 [0.010]  PSD/ESD 0.986 [0.031]
   diagnostics: median sv_ratio 1.62e-02 | mean pre-projection violation rate 0.0028
 
 ---- CELL V6 ---- (500/500 clean, 0 fitting failures)
@@ -76,7 +76,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.00358  ESE  0.08342  MCSE  0.00373  (target -0.15936)
       v=+0: bias   0.00131  ESE  0.05987  MCSE  0.00268  (target -0.34679)
       v=+1: bias  -0.00094  ESE  0.08718  MCSE  0.00390  (target -0.53321)
-  (3) tau-hat(M): bias   0.00181  ESE  0.05276  MCSE  0.00236  cover(perc) 0.956 [0.009]  PSD/ESD 1.007 [0.032]
+  (3) tau-hat(M): bias   0.00182  ESE  0.06050  MCSE  0.00271  cover(perc) 0.954 [0.009]  PSD/ESD 1.001 [0.032]
   diagnostics: median sv_ratio 1.62e-02 | mean pre-projection violation rate 0.0028
 
 ---- CELL V7 ---- (500/500 clean, 0 fitting failures)
@@ -89,7 +89,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.01098  ESE  0.08100  MCSE  0.00362  (target -0.15936)
       v=+0: bias  -0.00937  ESE  0.05908  MCSE  0.00264  (target -0.34679)
       v=+1: bias  -0.02961  ESE  0.08634  MCSE  0.00386  (target -0.53321)
-  (3) tau-hat(M): bias  -0.00515  ESE  0.05180  MCSE  0.00232  cover(perc) 0.942 [0.010]  PSD/ESD 1.001 [0.032]
+  (3) tau-hat(M): bias  -0.00932  ESE  0.05982  MCSE  0.00268  cover(perc) 0.948 [0.010]  PSD/ESD 0.994 [0.032]
   diagnostics: median sv_ratio 1.63e-02 | mean pre-projection violation rate 0.0028
 
 ---- CELL V8 ---- (500/500 clean, 0 fitting failures)
@@ -102,7 +102,7 @@ targets: psi_star = (-0.322, 0.2217, -0.1006); tau_star(M) = -0.29463; tau_gform
       v=-1: bias   0.00944  ESE  0.07939  MCSE  0.00355  (target -0.15936)
       v=+0: bias   0.00443  ESE  0.05711  MCSE  0.00255  (target -0.34679)
       v=+1: bias  -0.00055  ESE  0.08258  MCSE  0.00369  (target -0.53321)
-  (3) tau-hat(M): bias   0.00466  ESE  0.05027  MCSE  0.00225  cover(perc) 0.948 [0.010]  PSD/ESD 0.984 [0.031]
+  (3) tau-hat(M): bias   0.00498  ESE  0.05780  MCSE  0.00258  cover(perc) 0.946 [0.010]  PSD/ESD 0.978 [0.031]
   diagnostics: median sv_ratio 1.62e-02 | mean pre-projection violation rate 0.0028
 
 LAUNCH CRITERIA (prespecified bars; NOT the paper's verdict -- the paper reports bias, coverage

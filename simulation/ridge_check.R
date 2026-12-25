@@ -20,7 +20,7 @@ cellid <- if (length(args) >= 2) as.integer(args[2]) else 1L
 nrep   <- if (length(args) >= 3) as.integer(args[3]) else 20L
 n      <- if (length(args) >= 4) as.integer(args[4]) else 6000L
 source("obs_pipeline.R"); source("truths.R")
-stopifnot(PIPE_VERSION == "2026-10-08")
+stopifnot(PIPE_VERSION == "2026-12-21")
 cell <- CELLS[[cellid]]
 cat(sprintf(">>> RIDGE CHECK | %s | cell %d (e=%s mu=%s K=%s aug=%s) | %d reps | n=%d | PIPE %s | %s\n",
             layer, cellid, cell$e, cell$mu, cell$K, cell$aug, nrep, n, PIPE_VERSION, format(Sys.time())))
@@ -32,10 +32,10 @@ for (r in seq_len(nrep)) {
   d  <- gen_obs(n, layer, seed = 70000 + r)                 # production replicate r
   pt <- analyze(d, rep(1, n), cell)                          # production point estimate (ridge inside)
   as <- pt$as
-  p_ridge <- solve_psi(as, n)                                # = pt$psi
+  p_ridge <- solve_psi(as, n)                               
   stopifnot(max(abs(p_ridge - pt$psi)) < 1e-12)
-  p_ols   <- solve_psi(as, n, Sigma_inv = Zero)              # same (M, b), no ridge
-  fo      <- as.numeric(-solve(n * crossprod(as$M), Sinv %*% p_ols))   # first-order prediction
+  p_ols   <- solve_psi(as, n, Sigma_inv = Zero)              
+  fo      <- as.numeric(-solve(n * crossprod(as$M), Sinv %*% p_ols))   
   out[r, ] <- c(p_ridge, p_ols, fo, min(svd(as$M)$d) / max(svd(as$M)$d))
   cat(sprintf("  rep %2d  ridge-ols = (%s)   first-order = (%s)   [%.1f min]\n", r,
               paste(sprintf("%+.5f", p_ridge - p_ols), collapse = ", "),
