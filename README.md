@@ -28,7 +28,7 @@ The repository has three folders.
 | File | Content |
 |---|---|
 | `obs_pipeline.R` | The estimator for a binary treatment: treatment model, censoring model, two-stage centering recursion, survivor-conditioned augmentation, assembly and solve of the estimating equation, standardization to the marginal contrast, and the posterior bootstrap replicate. It also holds the data generator of layers G2 and G3 and the eight simulation cells V1-V8. |
-| `cat_pipeline.R` | The extension to categorical treatments (Section 2.10). It is loaded after `obs_pipeline.R` and does not change it. It also holds the data generator of the G4 configurations and the cells K1-K8, K8c and K8d. |
+| `cat_pipeline.R` | The extension to categorical treatments. It is loaded after `obs_pipeline.R` and does not change it. It also contains the data generator for the G4 configurations and cells K1-K8, K8c, and K8d. |
 
 Both files are in `simulation/`, and identical copies are in `application/`, because every
 script loads the files it needs from its own folder.
@@ -55,12 +55,12 @@ Checks and diagnostics for the binary layers:
 
 | Script | Purpose | Output |
 |---|---|---|
-| `recursion_check.R` | The standardization recursion (Web Algorithm 5) against a hand calculation and against a closed-form contrast. | printed |
+| `recursion_check.R` | The standardization recursion against a hand calculation and against a closed-form contrast. | printed |
 | `exact_design_check.R` | The whole estimator on a design in which the structural model holds exactly and the truth is known in closed form. | printed |
-| `path_check.R` | Hand-computed path check of the timeline convention (Web Appendix C.5). | printed |
+| `path_check.R` | Hand-computed path check of the timeline convention. | printed |
 | `ice_stage1_check.R`, `ice_wiring_check.R` (`wiring_check.sh`) | Checks of the centering recursion against its oracle. | printed |
-| `pilot_table.R` (`obs_pilot.sh`) | Pilot run (Web Appendix C.6). | `pilot_table.txt` |
-| `oracle_cells.R`, `oracle_cells_v2.R`, `run_oracle.R` (`oracle_cell.sh`), `make_oracle_tables.R` | Oracle duplicate of cell V5 (Web Appendix C.2). | `oracle_tables_G3.txt`, `oracle_replevel_G3.rds` |
+| `pilot_table.R` (`obs_pilot.sh`) | Pilot run. | `pilot_table.txt` |
+| `oracle_cells.R`, `oracle_cells_v2.R`, `run_oracle.R` (`oracle_cell.sh`), `make_oracle_tables.R` | Oracle duplicate of cell V5. | `oracle_tables_G3.txt`, `oracle_replevel_G3.rds` |
 | `ridge_check.R` (`ridge_check.sh`) | Effect of the ridge in the solve. | `ridge_check_*.rds` |
 | `hsm_benchmark_rerun.R` (`run_hsm_benchmark_rerun.sh`) | Benchmark on the simulation design of Hagiwara, Shinozaki and Matsuyama (2020). | `hsm_benchmark_results.txt`, `hsm_benchmark_results.rds` |
 
@@ -101,14 +101,11 @@ cells, and replicate `rep` of G4-S uses 80000 + `rep`. Other seeds are set in th
   and `webtables_cat.tex` are the output of the scoring scripts in this repository.
 - `hsm_table_<layer>.txt`, `pilot_table.txt` and `hsm_benchmark_results.txt` come from
   earlier runs and were not regenerated. The first two report the structural coefficients
-  only, and the benchmark script has its own standardization step. One header label in
-  `hsm_benchmark_results.txt` was shortened after the run; no number was changed.
-- "Prespecified" means specified in the simulation plan before the production runs
-  (Web Appendix C.4 and C.6).
+  only, and the benchmark script has its own standardization step.
 
 ## Application
 
-The CARRA Registry data analyzed in Section 4 are not distributed with this code.
+The CARRA Registry data analyzed in the paper are not distributed with this code.
 Researchers with authorized access to the registry data can rerun the analysis with the
 scripts in `application/`.
 
