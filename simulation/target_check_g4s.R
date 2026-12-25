@@ -1,20 +1,15 @@
 ## ===========================================================================
-## target_check_g4s.R -- first prespecified diagnostic for the K1-S residual, after the oracle-mu and oracle-e
-## duplicates both EXCLUDED their nuisance channels
-## This script recomputes psi*_proj under the restricted law on SIX FRESH SEEDS (144..149) at the
-## same N = 2e6 and compares with the stored target.
+## target_check_g4s.R -- a diagnostic for the offsets of psi_2 and psi_5 in cell
+## K1-S: it recomputes psi*_proj under the restricted law on
+## six fresh seeds (144..149) at the same N = 2e6 and compares with the stored target.
 ##
-## PRESPECIFIED READ-OUT:
-##   |fresh - stored| within 2*sqrt(se_stored^2 + se_fresh^2) per coordinate
-##     => the target is reproducible across seeds; the residual is NOT seed
-##        noise in the target, and the n-scaling replicate
-##        (nscale_k1s_g4s.R) separates a systematic target/moment error
-##        (fixed offset, does not shrink with n) from the solve/assembly
-##        nonlinearity (O(1/n), shrinks ~4x at n = 24000).
-##   a fresh-vs-stored shift the size of the K1-S offsets
-##     (~ -0.006, +0.010, +0.008 on psi_1/2/5)
-##     => the stored target was off; the flags close as target Monte Carlo
-##        error and the truths file is recomputed with more seeds.
+## Reading of the result (prespecified):
+##   |fresh - stored| within 2*sqrt(se_stored^2 + se_fresh^2) per coordinate:
+##     the target is reproducible across seeds, and the n-scaling replicate
+##     (nscale_k1s_g4s.R) separates a fixed error in the target or the moment
+##     from an O(1/n) term of the solve or the assembly.
+##   a fresh-vs-stored shift the size of the K1-S offsets:
+##     the stored target carries Monte Carlo error and is recomputed with more seeds.
 ## ===========================================================================
 source("obs_pipeline.R"); source("cat_pipeline.R"); source("truths_cat.R")
 src <- readLines("g4s_cat.R")
